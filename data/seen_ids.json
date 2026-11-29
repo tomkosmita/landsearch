@@ -10152,5 +10152,30 @@
     "price": 749000,
     "area": 146,
     "type": "dom"
+  },
+  "68685159": {
+    "price": 499000,
+    "area": 1000,
+    "type": "dzialka"
+  },
+  "9000062359": {
+    "price": 1250000,
+    "area": 152,
+    "type": "dom"
+  },
+  "dom-wolnostojacy-5-pokoi-garaz-wszystkie-media-ID4DWzD": {
+    "price": 1350000,
+    "area": null,
+    "type": "dom"
+  },
+  "68685729": {
+    "price": 1250000,
+    "area": 152,
+    "type": "dom"
+  },
+  "68685224": {
+    "price": 1390000,
+    "area": 1065,
+    "type": "dom"
   }
 }
