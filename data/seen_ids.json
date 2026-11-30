@@ -10212,5 +10212,45 @@
     "price": 2285000,
     "area": null,
     "type": "dom"
+  },
+  "68688552": {
+    "price": 499000,
+    "area": 1000,
+    "type": "dzialka"
+  },
+  "68688551": {
+    "price": 499000,
+    "area": 1011,
+    "type": "dzialka"
+  },
+  "68688553": {
+    "price": 499000,
+    "area": 1000,
+    "type": "dzialka"
+  },
+  "9000062363": {
+    "price": 959000,
+    "area": 103,
+    "type": "dom"
+  },
+  "dni-otwarte-12-grudnia-2026-dom-wroclaw-2-km-6-pokoi-ID4DGJG": {
+    "price": 1290000,
+    "area": null,
+    "type": "dom"
+  },
+  "wyjatkowa-okazja-dom-na-grabiszynku-dobra-inwestycja-ID4Edfr": {
+    "price": 2050000,
+    "area": null,
+    "type": "dom"
+  },
+  "68688718": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68686988": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
   }
 }
