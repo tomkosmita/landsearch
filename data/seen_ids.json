@@ -10197,5 +10197,20 @@
     "price": 945000,
     "area": 146,
     "type": "dom"
+  },
+  "9000062361": {
+    "price": 1149000,
+    "area": 101,
+    "type": "dom"
+  },
+  "4-pokoje-dzialka-535-m-po-remoncie-piekny-ogrod-ID4EbT9": {
+    "price": 1575000,
+    "area": null,
+    "type": "dom"
+  },
+  "wolnostojacy-dom-z-garazem-i-dzialka-1079-m-bez-posrednikow-ID4E0Bm": {
+    "price": 2285000,
+    "area": null,
+    "type": "dom"
   }
 }
