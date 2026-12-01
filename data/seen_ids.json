@@ -113,7 +113,7 @@
     "area": null
   },
   "1ba9i3": {
-    "price": 385000,
+    "price": 373000,
     "area": null,
     "type": "dzialka"
   },
@@ -9074,7 +9074,7 @@
     "type": "dom"
   },
   "68615213": {
-    "price": 700000,
+    "price": 699900,
     "area": 79,
     "type": "dom"
   },
@@ -10251,6 +10251,41 @@
   "68686988": {
     "price": 799000,
     "area": 104,
+    "type": "dom"
+  },
+  "68692843": {
+    "price": 444000,
+    "area": 1200,
+    "type": "dzialka"
+  },
+  "9000062365": {
+    "price": 699900,
+    "area": 79,
+    "type": "dom"
+  },
+  "wyjatkowy-dom-klasy-premium-prywatnosc-design-smart-home-stodola-ID4Edwt": {
+    "price": 2799000,
+    "area": null,
+    "type": "dom"
+  },
+  "duzy-dom-do-odswiezenia-na-oltaszynie-wroclaw-ID4vw6Q": {
+    "price": 2400000,
+    "area": null,
+    "type": "dom"
+  },
+  "68693039": {
+    "price": 989000,
+    "area": 100,
+    "type": "dom"
+  },
+  "68693037": {
+    "price": 919000,
+    "area": 80,
+    "type": "dom"
+  },
+  "68637369": {
+    "price": 1584450,
+    "area": 176,
     "type": "dom"
   }
 }
