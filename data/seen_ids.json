@@ -2024,7 +2024,7 @@
     "type": "dom"
   },
   "67984800": {
-    "price": 879000,
+    "price": 899000,
     "area": 93,
     "type": "dom"
   },
@@ -6554,7 +6554,7 @@
     "type": "dom"
   },
   "68472250": {
-    "price": 1399900,
+    "price": 1519000,
     "area": 148,
     "type": "dom"
   },
@@ -10286,6 +10286,86 @@
   "68637369": {
     "price": 1584450,
     "area": 176,
+    "type": "dom"
+  },
+  "9000062368": {
+    "price": 1390000,
+    "area": 300,
+    "type": "dom"
+  },
+  "prywatnosc-wsrod-zieleni-dom-z-tarasem-medlow-ID4DUGG": {
+    "price": 1970000,
+    "area": null,
+    "type": "dom"
+  },
+  "duzy-dom-183-m-6-pokoi-garaz-spokojna-zielona-okolica-zlotniki-ID4EePy": {
+    "price": 1300000,
+    "area": null,
+    "type": "dom"
+  },
+  "nowy-dom-z-garazem-5-km-od-wroclawia-w-gajkowie-ID4nuOx": {
+    "price": 759000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-na-sprzedaz-grodziszow-299-m-7-pokoi-garaz-ID4DYPV": {
+    "price": 3170000,
+    "area": null,
+    "type": "dom"
+  },
+  "w-pelni-wykonczony-super-ustawny-i-przestronny-dom-z-ogrodem-84m2-ID4DSKX": {
+    "price": 1029000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-w-zabudowie-blizniaczej-100-m2-w-centrum-wilkszyna-ID4D8nP": {
+    "price": 850000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-z-ogrodem-tuz-obok-wroclawia-ID4COLu": {
+    "price": 1169000,
+    "area": null,
+    "type": "dom"
+  },
+  "duzy-ogrod-w-miescie-taras-i-dzialka-742-m-wroclaw-ID4EczI": {
+    "price": 1624500,
+    "area": null,
+    "type": "dom"
+  },
+  "68698025": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68696928": {
+    "price": 1364000,
+    "area": 124,
+    "type": "dom"
+  },
+  "68033221": {
+    "price": 1200000,
+    "area": 270,
+    "type": "dom"
+  },
+  "68696238": {
+    "price": 893000,
+    "area": 73,
+    "type": "dom"
+  },
+  "68696142": {
+    "price": 1200000,
+    "area": 139,
+    "type": "dom"
+  },
+  "68695476": {
+    "price": 1300000,
+    "area": 183,
+    "type": "dom"
+  },
+  "68410622": {
+    "price": 1799900,
+    "area": 245,
     "type": "dom"
   }
 }
