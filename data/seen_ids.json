@@ -10367,5 +10367,60 @@
     "price": 1799900,
     "area": 245,
     "type": "dom"
+  },
+  "dzialka-budowlana-w-jeszkowicach-o-pow-1102-m-ID4Eg4G": {
+    "price": 219000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "1dyovQ": {
+    "price": 337500,
+    "area": null,
+    "type": "dzialka"
+  },
+  "68702290": {
+    "price": 499000,
+    "area": 1650,
+    "type": "dzialka"
+  },
+  "9000062372": {
+    "price": 1350000,
+    "area": 134,
+    "type": "dom"
+  },
+  "dom-dla-wymagajacych-ID4v7Y2": {
+    "price": 1890000,
+    "area": null,
+    "type": "dom"
+  },
+  "nowoczesny-dom-modulowy-130-m-dzialka-1000-m-kotowice-ID4EeGc": {
+    "price": 869000,
+    "area": null,
+    "type": "dom"
+  },
+  "1dvbPW": {
+    "price": 1700000,
+    "area": null,
+    "type": "dom"
+  },
+  "1c8fKu": {
+    "price": 1499000,
+    "area": null,
+    "type": "dom"
+  },
+  "68703290": {
+    "price": 1350000,
+    "area": 134,
+    "type": "dom"
+  },
+  "68701347": {
+    "price": 1739000,
+    "area": 198,
+    "type": "dom"
+  },
+  "68701149": {
+    "price": 1370000,
+    "area": 98,
+    "type": "dom"
   }
 }
