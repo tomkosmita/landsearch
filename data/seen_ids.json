@@ -10422,5 +10422,50 @@
     "price": 1370000,
     "area": 98,
     "type": "dom"
+  },
+  "68703862": {
+    "price": 398000,
+    "area": 1120,
+    "type": "dzialka"
+  },
+  "9000062374": {
+    "price": 1584450,
+    "area": 176,
+    "type": "dom"
+  },
+  "wyjatkowy-dom-z-dusza-we-wroclawiu-eko-i-zysk-ID4E2OS": {
+    "price": 1698000,
+    "area": null,
+    "type": "dom"
+  },
+  "gotowy-dom-z-funkcjonalnym-ukladem-media-miejskie-ratyn-0-ID4DjAk": {
+    "price": 799000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-szregowka-na-sprzedaz-mrozow-6-km-od-wroclawia-lesnicy-ID4EfSU": {
+    "price": 1200000,
+    "area": null,
+    "type": "dom"
+  },
+  "68705748": {
+    "price": 1349750,
+    "area": 111,
+    "type": "dom"
+  },
+  "68705585": {
+    "price": 1099999,
+    "area": 85,
+    "type": "dom"
+  },
+  "68705573": {
+    "price": 1499999,
+    "area": 122,
+    "type": "dom"
+  },
+  "68705026": {
+    "price": 1465000,
+    "area": 133,
+    "type": "dom"
   }
 }
