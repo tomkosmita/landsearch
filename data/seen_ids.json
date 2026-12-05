@@ -7274,7 +7274,7 @@
     "type": "dzialka"
   },
   "dzialka-budowlana-w-szewcach-pod-wroclawiem-1000mkw-ID4Dpxv": {
-    "price": 410000,
+    "price": 450000,
     "area": null,
     "type": "dzialka"
   },
@@ -10506,6 +10506,16 @@
   "dzialka-budowlana-z-budynkiem-na-ksiezu-malym-ID4CXTm": {
     "price": 599000,
     "area": null,
+    "type": "dom"
+  },
+  "dzialka-budowlana-pod-wroclawiem-polakowice-ID4EigR": {
+    "price": 210000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062378": {
+    "price": 699000,
+    "area": 79,
     "type": "dom"
   }
 }
