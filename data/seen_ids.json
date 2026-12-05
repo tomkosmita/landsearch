@@ -4959,7 +4959,7 @@
     "type": "dom"
   },
   "dom-na-sprzedaz-zakrzow-ID4BOoZ": {
-    "price": 1150000,
+    "price": 1099000,
     "area": null,
     "type": "dom"
   },
@@ -10496,6 +10496,16 @@
   "68707201": {
     "price": 839000,
     "area": 129,
+    "type": "dom"
+  },
+  "9000062377": {
+    "price": 1241000,
+    "area": 128,
+    "type": "dom"
+  },
+  "dzialka-budowlana-z-budynkiem-na-ksiezu-malym-ID4CXTm": {
+    "price": 599000,
+    "area": null,
     "type": "dom"
   }
 }
