@@ -2629,7 +2629,7 @@
     "type": "dom"
   },
   "67137770": {
-    "price": 1460000,
+    "price": 1241000,
     "area": 128,
     "type": "dom"
   },
@@ -10466,6 +10466,36 @@
   "68705026": {
     "price": 1465000,
     "area": 133,
+    "type": "dom"
+  },
+  "piekna-dzialka-970-m-szukalice-cisza-zielen-i-bliskosc-wroclawia-ID4EhLy": {
+    "price": 480000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062376": {
+    "price": 849000,
+    "area": 90,
+    "type": "dom"
+  },
+  "oltaszyn-dom-wolnostojacy-6-pokoi-garaz-okazja-ID4EbBB": {
+    "price": 1899000,
+    "area": null,
+    "type": "dom"
+  },
+  "68707858": {
+    "price": 849000,
+    "area": 90,
+    "type": "dom"
+  },
+  "68707782": {
+    "price": 1595000,
+    "area": 155,
+    "type": "dom"
+  },
+  "68707201": {
+    "price": 839000,
+    "area": 129,
     "type": "dom"
   }
 }
