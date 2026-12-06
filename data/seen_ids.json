@@ -10532,5 +10532,25 @@
     "price": 799000,
     "area": 104,
     "type": "dom"
+  },
+  "1cZgIP": {
+    "price": 150000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062380": {
+    "price": 398000,
+    "area": 1120,
+    "type": "dzialka"
+  },
+  "dom-do-remontu-wolnostojacy-z-uzytkowym-poddaszem-i-piwnica-ID4EiCa": {
+    "price": 690000,
+    "area": null,
+    "type": "dom"
+  },
+  "68709653": {
+    "price": 749000,
+    "area": 92,
+    "type": "dom"
   }
 }
