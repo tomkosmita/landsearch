@@ -10517,5 +10517,20 @@
     "price": 699000,
     "area": 79,
     "type": "dom"
+  },
+  "9000062379": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "swiateczne-ceny-dom-4-pokoje-z-ogrodem-589-000-zl-w-przedsprzedazy-ID4E8Ow": {
+    "price": 589000,
+    "area": null,
+    "type": "dom"
+  },
+  "68709320": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
   }
 }
