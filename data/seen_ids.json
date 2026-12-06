@@ -10552,5 +10552,20 @@
     "price": 749000,
     "area": 92,
     "type": "dom"
+  },
+  "9000062381": {
+    "price": 822900,
+    "area": 123,
+    "type": "dom"
+  },
+  "dom-do-remontu-dzialka-876-m-stablowice-ID4Ei3g": {
+    "price": 849000,
+    "area": null,
+    "type": "dom"
+  },
+  "68710479": {
+    "price": 822900,
+    "area": 123,
+    "type": "dom"
   }
 }
