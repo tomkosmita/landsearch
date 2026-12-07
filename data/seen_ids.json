@@ -10572,5 +10572,45 @@
     "price": 822900,
     "area": 123,
     "type": "dom"
+  },
+  "1dA8n2": {
+    "price": 275000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "68713530": {
+    "price": 350000,
+    "area": 1011,
+    "type": "dzialka"
+  },
+  "9000062384": {
+    "price": 1290000,
+    "area": 132,
+    "type": "dom"
+  },
+  "jagodno-dom-jednorodzinny-z-dwiema-lazienkami-i-opcja-4-pokoju-ID4DZ71": {
+    "price": 1370000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-szeregowy-do-zamieszkania-w-kielczowie-wysoka-jakosc-ID4DSsy": {
+    "price": 1380000,
+    "area": null,
+    "type": "dom"
+  },
+  "68713037": {
+    "price": 849000,
+    "area": 103,
+    "type": "dom"
+  },
+  "68712796": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68637368": {
+    "price": 1455624,
+    "area": 158,
+    "type": "dom"
   }
 }
