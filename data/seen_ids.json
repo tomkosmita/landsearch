@@ -10612,5 +10612,35 @@
     "price": 1455624,
     "area": 158,
     "type": "dom"
+  },
+  "19FngR": {
+    "price": 450000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "2-dzialki-budowlane-pod-wroclawiem-brzezia-laka-1500-m-x2-mpzp-ID4DZUe": {
+    "price": 499000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062386": {
+    "price": 999000,
+    "area": 123,
+    "type": "dom"
+  },
+  "1dy5vG": {
+    "price": 2200000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-na-wojszycach-dwa-wejscia-wiele-mozliwosci-ID4DUGP": {
+    "price": 1970000,
+    "area": null,
+    "type": "dom"
+  },
+  "68715650": {
+    "price": 999000,
+    "area": 123,
+    "type": "dom"
   }
 }
