@@ -10697,5 +10697,125 @@
     "price": 799000,
     "area": null,
     "type": "dom"
+  },
+  "PYBFi": {
+    "price": 180000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "68726107": {
+    "price": 549000,
+    "area": 552,
+    "type": "dzialka"
+  },
+  "68725745": {
+    "price": 495000,
+    "area": 1100,
+    "type": "dzialka"
+  },
+  "68725723": {
+    "price": 366000,
+    "area": 813,
+    "type": "dzialka"
+  },
+  "9000062393": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "1dxwif": {
+    "price": 1180000,
+    "area": null,
+    "type": "dom"
+  },
+  "gotowe-ostatnie-w-tej-cenie-bez-podatku-ID4E6X9": {
+    "price": 540000,
+    "area": null,
+    "type": "dom"
+  },
+  "blizniak-z-ogrodem-110-m-pod-wroclawiem-kielczow-ID4EczC": {
+    "price": 999000,
+    "area": null,
+    "type": "dom"
+  },
+  "super-ogrod-5-pokoi-zielona-okolica-i-tylko-7-minut-od-marino-ID4DzGE": {
+    "price": 899000,
+    "area": null,
+    "type": "dom"
+  },
+  "gaj-budynek-wolno-stojacy-na-dzialce-713-m2-ID4E2pK": {
+    "price": 1590000,
+    "area": null,
+    "type": "dom"
+  },
+  "6m-wolnostojacy-basen-silownia-taras-ogrod-tylko-u-nas-ID4E0io": {
+    "price": 1890000,
+    "area": null,
+    "type": "dom"
+  },
+  "gotowy-do-odbioru-domy-od-dewelopera-etap-7-5m-1-ID4E0Rc": {
+    "price": 799000,
+    "area": null,
+    "type": "dom"
+  },
+  "wroclaw-zorawina-suchy-dwor-piekny-dom-ogrod-taras-zero-prowizji-ID4CPM9": {
+    "price": 1799900,
+    "area": null,
+    "type": "dom"
+  },
+  "szczodre-domy-dom-4-pok-1-11-ID4E8Wj": {
+    "price": 820000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-do-generalnego-remontu-wszystkie-media-i-odbiory-dostepny-od-reki-ID4EbJQ": {
+    "price": 999000,
+    "area": null,
+    "type": "dom"
+  },
+  "blizniak-z-poteznym-potencjalem-inwestycyjnym-stablowice-9-pokoi-ID4Cuea": {
+    "price": 1400000,
+    "area": null,
+    "type": "dom"
+  },
+  "komfortowy-zadbany-skrajny-szereg-w-wilkszynie-ID4DjQ9": {
+    "price": 1049000,
+    "area": null,
+    "type": "dom"
+  },
+  "4m-ogrod-basen-garaze-sauna-silownia-dwa-poziomy-tylko-u-nas-ID4EgAr": {
+    "price": 2549000,
+    "area": null,
+    "type": "dom"
+  },
+  "szereg-z-ogrodem-gotowy-do-zamieszkania-swieta-katarzyna-ID4Efbo": {
+    "price": 1190000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-wolnostojacy-fabryczna-ID4DIxL": {
+    "price": 1390000,
+    "area": null,
+    "type": "dom"
+  },
+  "68726700": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68726418": {
+    "price": 1449000,
+    "area": 120,
+    "type": "dom"
+  },
+  "68725694": {
+    "price": 849000,
+    "area": 165,
+    "type": "dom"
+  },
+  "68724262": {
+    "price": 905000,
+    "area": 80,
+    "type": "dom"
   }
 }
