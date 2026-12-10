@@ -9419,7 +9419,7 @@
     "type": "dom"
   },
   "68634304": {
-    "price": 1150000,
+    "price": 990000,
     "area": 119,
     "type": "dom"
   },
@@ -10469,7 +10469,7 @@
     "type": "dom"
   },
   "piekna-dzialka-970-m-szukalice-cisza-zielen-i-bliskosc-wroclawia-ID4EhLy": {
-    "price": 480000,
+    "price": 450000,
     "area": null,
     "type": "dzialka"
   },
@@ -10676,6 +10676,26 @@
   "68719526": {
     "price": 975000,
     "area": 128,
+    "type": "dom"
+  },
+  "1dEq6P": {
+    "price": 460000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062391": {
+    "price": 729060,
+    "area": 86,
+    "type": "dom"
+  },
+  "domy-z-wyjatkowa-elewacja-w-pelczycach-ID4vmYe": {
+    "price": 990000,
+    "area": null,
+    "type": "dom"
+  },
+  "gotowy-domy-od-dewelopera-etap-7-5m-1-ID4E0Rc": {
+    "price": 799000,
+    "area": null,
     "type": "dom"
   }
 }
