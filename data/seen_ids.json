@@ -3049,7 +3049,7 @@
     "type": "dom"
   },
   "zadbany-szereg-w-swietnej-lokalizacji-ID4BltH": {
-    "price": 1799000,
+    "price": 1599000,
     "area": null,
     "type": "dom"
   },
@@ -6154,7 +6154,7 @@
     "type": "dom"
   },
   "68444158": {
-    "price": 1669000,
+    "price": 1399999,
     "area": 210,
     "type": "dom"
   },
@@ -10841,6 +10841,36 @@
   "68726731": {
     "price": 1430000,
     "area": 98,
+    "type": "dom"
+  },
+  "9000062398": {
+    "price": 1199800,
+    "area": 131,
+    "type": "dom"
+  },
+  "narozny-blizniak-5pok-116m-dzialka-244m-garaz-2021-ID4E7ib": {
+    "price": 1120000,
+    "area": null,
+    "type": "dom"
+  },
+  "68728673": {
+    "price": 1199800,
+    "area": 131,
+    "type": "dom"
+  },
+  "68729903": {
+    "price": 1499000,
+    "area": 120,
+    "type": "dom"
+  },
+  "68729198": {
+    "price": 897000,
+    "area": 130,
+    "type": "dom"
+  },
+  "68728308": {
+    "price": 796900,
+    "area": 89,
     "type": "dom"
   }
 }
