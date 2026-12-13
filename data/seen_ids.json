@@ -8999,7 +8999,7 @@
     "type": "dom"
   },
   "polowa-blizniaka-przy-lesie-wroclaw-agrestowa-bez-posrednikow-ID4DT3I": {
-    "price": 1690000,
+    "price": 1590000,
     "area": null,
     "type": "dom"
   },
@@ -10859,7 +10859,7 @@
     "type": "dom"
   },
   "68729903": {
-    "price": 1499000,
+    "price": 1449000,
     "area": 120,
     "type": "dom"
   },
@@ -10871,6 +10871,26 @@
   "68728308": {
     "price": 796900,
     "area": 89,
+    "type": "dom"
+  },
+  "9000062400": {
+    "price": 1394001,
+    "area": 111,
+    "type": "dom"
+  },
+  "dla-duzej-rodziny-dom-wolnostojacy-4-sypialnie-salon-az-50-m2-ID4DLX9": {
+    "price": 1599000,
+    "area": null,
+    "type": "dom"
+  },
+  "68731188": {
+    "price": 1350000,
+    "area": 112,
+    "type": "dom"
+  },
+  "68731183": {
+    "price": 749000,
+    "area": 70,
     "type": "dom"
   }
 }
