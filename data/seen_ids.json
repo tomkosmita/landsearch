@@ -10892,5 +10892,35 @@
     "price": 749000,
     "area": 70,
     "type": "dom"
+  },
+  "dzialka-budowlana-1013-m-z-pelnymi-mediami-ID4EomM": {
+    "price": 395000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "68732117": {
+    "price": 270000,
+    "area": 600,
+    "type": "dzialka"
+  },
+  "9000062402": {
+    "price": 729060,
+    "area": 86,
+    "type": "dom"
+  },
+  "dom-wolnostojacy-kielczow-duza-dzialka-932m2-starodrzew-ID4EhGo": {
+    "price": 1549000,
+    "area": null,
+    "type": "dom"
+  },
+  "biskupin-duza-dzialka-ID4AIeT": {
+    "price": 2800000,
+    "area": null,
+    "type": "dom"
+  },
+  "blizniak-sadkow-ogrod-blisko-wroclawia-ID4E0N5": {
+    "price": 1270000,
+    "area": null,
+    "type": "dom"
   }
 }
