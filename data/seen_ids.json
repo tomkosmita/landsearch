@@ -4009,7 +4009,7 @@
     "type": "dom"
   },
   "68318264": {
-    "price": 1290000,
+    "price": 1260000,
     "area": 110,
     "type": "dom"
   },
@@ -7579,7 +7579,7 @@
     "type": "dom"
   },
   "68521269": {
-    "price": 984000,
+    "price": 939000,
     "area": 113,
     "type": "dom"
   },
@@ -9164,7 +9164,7 @@
     "type": "dom"
   },
   "1dcFm9": {
-    "price": 240000,
+    "price": 239000,
     "area": null,
     "type": "dzialka"
   },
@@ -10239,7 +10239,7 @@
     "type": "dom"
   },
   "wyjatkowa-okazja-dom-na-grabiszynku-dobra-inwestycja-ID4Edfr": {
-    "price": 2050000,
+    "price": 1950000,
     "area": null,
     "type": "dom"
   },
@@ -10921,6 +10921,21 @@
   "blizniak-sadkow-ogrod-blisko-wroclawia-ID4E0N5": {
     "price": 1270000,
     "area": null,
+    "type": "dom"
+  },
+  "9000062404": {
+    "price": 1260000,
+    "area": 110,
+    "type": "dom"
+  },
+  "wolnostojacy-5m-ogrod-piwnica-loggia-2xmp-tylko-u-nas-ID4E93h": {
+    "price": 1950000,
+    "area": null,
+    "type": "dom"
+  },
+  "68733734": {
+    "price": 1749900,
+    "area": 188,
     "type": "dom"
   }
 }
