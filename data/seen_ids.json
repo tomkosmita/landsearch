@@ -9739,7 +9739,7 @@
     "type": "dom"
   },
   "1dmGOF": {
-    "price": 450000,
+    "price": 420000,
     "area": null,
     "type": "dzialka"
   },
@@ -10936,6 +10936,46 @@
   "68733734": {
     "price": 1749900,
     "area": 188,
+    "type": "dom"
+  },
+  "9000062407": {
+    "price": 989000,
+    "area": 110,
+    "type": "dom"
+  },
+  "wygodny-dom-wolnostojacy-z-ogrodem-wroclaw-krzyki-ID4DjSS": {
+    "price": 2580000,
+    "area": null,
+    "type": "dom"
+  },
+  "blizniak-161-m-potencjal-2-mieszkan-3-duze-balkony-ID4Eq32": {
+    "price": 989000,
+    "area": null,
+    "type": "dom"
+  },
+  "wolnostojacy-158-m-7-pokoi-garaz-taras-duza-dzialka-muchobor-ID4D9qU": {
+    "price": 1590000,
+    "area": null,
+    "type": "dom"
+  },
+  "68738596": {
+    "price": 989000,
+    "area": 110,
+    "type": "dom"
+  },
+  "68736772": {
+    "price": 1095000,
+    "area": 110,
+    "type": "dom"
+  },
+  "68735058": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68734581": {
+    "price": 1200000,
+    "area": 139,
     "type": "dom"
   }
 }
