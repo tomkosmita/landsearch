@@ -10374,7 +10374,7 @@
     "type": "dzialka"
   },
   "1dyovQ": {
-    "price": 337500,
+    "price": 320000,
     "area": null,
     "type": "dzialka"
   },
@@ -10976,6 +10976,31 @@
   "68734581": {
     "price": 1200000,
     "area": 139,
+    "type": "dom"
+  },
+  "1dK3Gv": {
+    "price": 360000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062410": {
+    "price": 939000,
+    "area": 113,
+    "type": "dom"
+  },
+  "blizniak-na-sprzedaz-keblowice-okolice-smolca-stan-deweloperski-ID4u5Q2": {
+    "price": 960000,
+    "area": null,
+    "type": "dom"
+  },
+  "rezydencjalny-klimat-25-min-od-wroclawia-ID4D0Cf": {
+    "price": 1630000,
+    "area": null,
+    "type": "dom"
+  },
+  "68739288": {
+    "price": 1070000,
+    "area": 97,
     "type": "dom"
   }
 }
