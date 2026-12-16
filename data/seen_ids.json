@@ -11002,5 +11002,45 @@
     "price": 1070000,
     "area": 97,
     "type": "dom"
+  },
+  "9000062411": {
+    "price": 1350000,
+    "area": 112,
+    "type": "dom"
+  },
+  "128-m-i-5-pokoi-ponizej-1-mln-zl-iwiny-0-prowizji-ID4EbGO": {
+    "price": 960000,
+    "area": null,
+    "type": "dom"
+  },
+  "nowa-inwestycja-premium-we-wroclawiu-bez-pcc-i-prowizji-ID4Eri7": {
+    "price": 1215500,
+    "area": null,
+    "type": "dom"
+  },
+  "ogrod-21ar-funkcjonalny-dom-kolej-w-poblizu-ID4EnuQ": {
+    "price": 1500000,
+    "area": null,
+    "type": "dom"
+  },
+  "parterowy-dom-i-garaz-bez-2-pcc-faktura-vat-i-wysoki-standard-ID4Er5A": {
+    "price": 1680000,
+    "area": null,
+    "type": "dom"
+  },
+  "68743390": {
+    "price": 1350000,
+    "area": 112,
+    "type": "dom"
+  },
+  "68743375": {
+    "price": 1215500,
+    "area": 129,
+    "type": "dom"
+  },
+  "68740668": {
+    "price": 1349999,
+    "area": 137,
+    "type": "dom"
   }
 }
