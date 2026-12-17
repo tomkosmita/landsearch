@@ -11053,5 +11053,25 @@
     "price": 1720000,
     "area": 235,
     "type": "dom"
+  },
+  "9000062413": {
+    "price": 1364000,
+    "area": 124,
+    "type": "dom"
+  },
+  "blizniak-bez-zadnej-sciany-domu-wspolnej-z-sasiadem-jak-wolnostojacy-ID4ErzZ": {
+    "price": 829000,
+    "area": null,
+    "type": "dom"
+  },
+  "68744012": {
+    "price": 1470000,
+    "area": 148,
+    "type": "dom"
+  },
+  "68743941": {
+    "price": 1799000,
+    "area": 174,
+    "type": "dom"
   }
 }
