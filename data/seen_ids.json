@@ -197,8 +197,9 @@
     "area": null
   },
   "19Hb0s": {
-    "price": 160000,
-    "area": null
+    "price": 158000,
+    "area": null,
+    "type": "dzialka"
   },
   "rezerwacja-dzialka-budowlana-uzbrojona-w-prad-30min-od-wroclawia-zalew-ID4BOTE": {
     "price": 129999,
@@ -11041,6 +11042,16 @@
   "68740668": {
     "price": 1349999,
     "area": 137,
+    "type": "dom"
+  },
+  "9000062412": {
+    "price": 1720000,
+    "area": 235,
+    "type": "dom"
+  },
+  "68743694": {
+    "price": 1720000,
+    "area": 235,
     "type": "dom"
   }
 }
