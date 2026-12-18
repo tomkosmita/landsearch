@@ -7220,7 +7220,7 @@
     "type": "dom"
   },
   "1bnopO": {
-    "price": 949000,
+    "price": 979000,
     "area": null,
     "type": "dom"
   },
@@ -11082,6 +11082,11 @@
   "wroclaw-kobierzyce-pelczyce-dom-wolnostojacy-ogrod-bez-prowizji-ID4ErRZ": {
     "price": 1749900,
     "area": null,
+    "type": "dom"
+  },
+  "9000062415": {
+    "price": 1449000,
+    "area": 120,
     "type": "dom"
   }
 }
