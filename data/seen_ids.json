@@ -11088,5 +11088,45 @@
     "price": 1449000,
     "area": 120,
     "type": "dom"
+  },
+  "9000062416": {
+    "price": 1299000,
+    "area": 168,
+    "type": "dom"
+  },
+  "dom-do-remontu-w-idealnej-lokalizacji-do-spokojnego-zycia-ID4Eseb": {
+    "price": 699000,
+    "area": null,
+    "type": "dom"
+  },
+  "68747787": {
+    "price": 1299000,
+    "area": 168,
+    "type": "dom"
+  },
+  "68747783": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68747770": {
+    "price": 699999,
+    "area": 100,
+    "type": "dom"
+  },
+  "68747040": {
+    "price": 1700000,
+    "area": 137,
+    "type": "dom"
+  },
+  "68746948": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68633115": {
+    "price": 1236701,
+    "area": 105,
+    "type": "dom"
   }
 }
