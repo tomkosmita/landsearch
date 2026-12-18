@@ -9740,7 +9740,7 @@
     "type": "dom"
   },
   "1dmGOF": {
-    "price": 420000,
+    "price": 400000,
     "area": null,
     "type": "dzialka"
   },
@@ -11130,8 +11130,8 @@
     "type": "dom"
   },
   "9000062417": {
-    "price": 1455624,
-    "area": 158,
+    "price": 1449000,
+    "area": 120,
     "type": "dom"
   },
   "dom-wolnostojacy-z-basenem-6m-silownia-taras-ogrod-tylko-u-nas-ID4Esyg": {
@@ -11146,6 +11146,11 @@
   },
   "rezerwacja-4-pokoje-dzialka-535-m-po-remoncie-piekny-ogrod-ID4EbT9": {
     "price": 1575000,
+    "area": null,
+    "type": "dom"
+  },
+  "blizniak-z-duzym-ogrodem-pilczyce-ID4DV0U": {
+    "price": 1390000,
     "area": null,
     "type": "dom"
   }
