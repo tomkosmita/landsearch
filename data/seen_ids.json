@@ -11158,5 +11158,20 @@
     "price": 1449000,
     "area": 120,
     "type": "dom"
+  },
+  "1dMMYR": {
+    "price": 256000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062419": {
+    "price": 669000,
+    "area": 86,
+    "type": "dom"
+  },
+  "dom-194-m-z-ogrodem-742-m-partynice-ul-tenisowa-ID4EczI": {
+    "price": 1624500,
+    "area": null,
+    "type": "dom"
   }
 }
