@@ -5520,7 +5520,7 @@
     "type": "dom"
   },
   "wroclaw-fabryczna-stablowice-dom-ogrod-bez-prowizji-ID4D2J8": {
-    "price": 1999900,
+    "price": 1799900,
     "area": null,
     "type": "dom"
   },
@@ -11172,6 +11172,11 @@
   "dom-194-m-z-ogrodem-742-m-partynice-ul-tenisowa-ID4EczI": {
     "price": 1624500,
     "area": null,
+    "type": "dom"
+  },
+  "9000062420": {
+    "price": 1250000,
+    "area": 152,
     "type": "dom"
   }
 }
