@@ -11175,8 +11175,13 @@
     "type": "dom"
   },
   "9000062420": {
-    "price": 1250000,
-    "area": 152,
+    "price": 1290000,
+    "area": 132,
+    "type": "dom"
+  },
+  "wyjatkowy-dom-w-zimowej-odslonie-kadlub-gmina-miekinia-6pokoi-280m2-ID4EsVE": {
+    "price": 1480000,
+    "area": null,
     "type": "dom"
   }
 }
