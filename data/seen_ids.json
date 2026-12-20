@@ -7220,7 +7220,7 @@
     "type": "dom"
   },
   "1bnopO": {
-    "price": 979000,
+    "price": 989000,
     "area": null,
     "type": "dom"
   },
@@ -11197,6 +11197,26 @@
   "9000062422": {
     "price": 799000,
     "area": 104,
+    "type": "dom"
+  },
+  "9000062423": {
+    "price": 990000,
+    "area": 119,
+    "type": "dom"
+  },
+  "skrajny-szereg-wysoki-standard-ID4Et5w": {
+    "price": 1549000,
+    "area": null,
+    "type": "dom"
+  },
+  "dom-parterowy-wroclaw-psie-pole-zgorzelisko-parter-ID4tBtQ": {
+    "price": 1090000,
+    "area": null,
+    "type": "dom"
+  },
+  "tylko-u-nas-dom-280-m2-przy-lesie-i-jeziorze-ID4vlPA": {
+    "price": 2300000,
+    "area": null,
     "type": "dom"
   }
 }
