@@ -4095,7 +4095,7 @@
     "type": "dom"
   },
   "1bTCRC": {
-    "price": 390000,
+    "price": 360000,
     "area": null,
     "type": "dzialka"
   },
@@ -11232,6 +11232,46 @@
   "szeregowiec-120-m-z-garazem-i-dzialka-300-m-ID4E7mO": {
     "price": 892500,
     "area": null,
+    "type": "dom"
+  },
+  "sprzedam-dzialke-pod-budowe-domu-ID4u2Lw": {
+    "price": 490000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "9000062425": {
+    "price": 989000,
+    "area": 110,
+    "type": "dom"
+  },
+  "dom-gotowy-do-wprowadzenia-smolec-ul-bukowa-ID4EtKh": {
+    "price": 1170000,
+    "area": null,
+    "type": "dom"
+  },
+  "66375702": {
+    "price": 1080000,
+    "area": 112,
+    "type": "dom"
+  },
+  "68752228": {
+    "price": 1400000,
+    "area": 196,
+    "type": "dom"
+  },
+  "68752178": {
+    "price": 1480000,
+    "area": 166,
+    "type": "dom"
+  },
+  "68752040": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
+  },
+  "68751684": {
+    "price": 799000,
+    "area": 104,
     "type": "dom"
   }
 }
