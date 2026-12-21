@@ -11218,5 +11218,20 @@
     "price": 2300000,
     "area": null,
     "type": "dom"
+  },
+  "68740074": {
+    "price": 595000,
+    "area": 1000,
+    "type": "dzialka"
+  },
+  "9000062424": {
+    "price": 1099000,
+    "area": 100,
+    "type": "dom"
+  },
+  "szeregowiec-120-m-z-garazem-i-dzialka-300-m-ID4E7mO": {
+    "price": 892500,
+    "area": null,
+    "type": "dom"
   }
 }
