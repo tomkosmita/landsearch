@@ -11293,5 +11293,10 @@
     "price": null,
     "area": 87,
     "type": "dom"
+  },
+  "9000062427": {
+    "price": 749000,
+    "area": 97,
+    "type": "dom"
   }
 }
