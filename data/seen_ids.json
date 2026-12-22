@@ -11273,5 +11273,25 @@
     "price": 799000,
     "area": 104,
     "type": "dom"
+  },
+  "9000062426": {
+    "price": 749000,
+    "area": 97,
+    "type": "dom"
+  },
+  "przestrony-dom-zerniki-male-ID4EtfS": {
+    "price": 2500000,
+    "area": null,
+    "type": "dom"
+  },
+  "68753295": {
+    "price": 749000,
+    "area": 97,
+    "type": "dom"
+  },
+  "68753177": {
+    "price": null,
+    "area": 87,
+    "type": "dom"
   }
 }
