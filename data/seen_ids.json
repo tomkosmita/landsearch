@@ -11298,5 +11298,40 @@
     "price": 749000,
     "area": 97,
     "type": "dom"
+  },
+  "1dP4sD": {
+    "price": 400000,
+    "area": null,
+    "type": "dzialka"
+  },
+  "68756053": {
+    "price": 535000,
+    "area": 761,
+    "type": "dzialka"
+  },
+  "68754980": {
+    "price": 499980,
+    "area": 1000,
+    "type": "dzialka"
+  },
+  "9000062429": {
+    "price": 945000,
+    "area": 146,
+    "type": "dom"
+  },
+  "zadbany-dom-ul-kwiatowa-taras-ogrod-garaz-ID4EtAU": {
+    "price": 1400000,
+    "area": null,
+    "type": "dom"
+  },
+  "-ID4EuvI": {
+    "price": 1750000,
+    "area": null,
+    "type": "dom"
+  },
+  "68755058": {
+    "price": 799000,
+    "area": 104,
+    "type": "dom"
   }
 }
