@@ -1247,7 +1247,8 @@
   "68081879": {
     "price": 1030000,
     "area": 141,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4BFcP"
   },
   "68134614": {
     "price": 1664640,
@@ -1852,7 +1853,8 @@
   "67905540": {
     "price": 1320000,
     "area": 142,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4AWkE"
   },
   "62496418": {
     "price": 769000,
@@ -2656,7 +2658,7 @@
   },
   "119OjJ": {
     "price": 4200000,
-    "area": null,
+    "area": 400,
     "type": "dom"
   },
   "68248865": {
@@ -2827,7 +2829,8 @@
   "68254089": {
     "price": 1399000,
     "area": 110,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Co0p"
   },
   "68253963": {
     "price": 849999,
@@ -2911,8 +2914,9 @@
   },
   "dom-wolnostojacy-ssz-na-dzialce-1200-m2-waly-ID4CoHN": {
     "price": 690000,
-    "area": null,
-    "type": "dom"
+    "area": 205,
+    "type": "dom",
+    "otodom_id": "ID4CoHN"
   },
   "1bDmME": {
     "price": 199000,
@@ -3086,8 +3090,9 @@
   },
   "dom-200-m-z-basenem-i-dzialka-970-m-wroclaw-stablowice-fabryczna-ID4ALOc": {
     "price": 1890000,
-    "area": null,
-    "type": "dom"
+    "area": 200,
+    "type": "dom",
+    "otodom_id": "ID4ALOc"
   },
   "68270083": {
     "price": 899000,
@@ -3251,8 +3256,9 @@
   },
   "dom-z-przestrzenia-i-jakoscia-ID4Ce6D": {
     "price": 2700000,
-    "area": null,
-    "type": "dom"
+    "area": 404,
+    "type": "dom",
+    "otodom_id": "ID4Ce6D"
   },
   "68274858": {
     "price": 827000,
@@ -3297,7 +3303,8 @@
   "67749221": {
     "price": 1249000,
     "area": 166,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4AgFn"
   },
   "96780289300067": {
     "price": 819000,
@@ -4837,7 +4844,8 @@
   "68363270": {
     "price": 1290000,
     "area": 203,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4CQpo"
   },
   "96836327000067": {
     "price": 1290000,
@@ -5476,8 +5484,9 @@
   },
   "dom-jednorodzinny-dzialka-1011-m2-osada-lubnow-ID4Cm8q": {
     "price": 1376000,
-    "area": null,
-    "type": "dom"
+    "area": 176,
+    "type": "dom",
+    "otodom_id": "ID4Cm8q"
   },
   "68407656": {
     "price": 1069000,
@@ -5801,13 +5810,16 @@
   },
   "dom-193-m-dzialka-900-m-garaz-psary-pod-wr-ID4CWQA": {
     "price": 1298000,
-    "area": null,
-    "type": "dom"
+    "area": 193,
+    "type": "dom",
+    "otodom_id": "ID4CWQA"
   },
   "dom-219m-z-poddaszem-miekinia-duza-dzialka-garaz-2-stanowiskowy-ID4CWvp": {
-    "price": 1490000,
-    "area": null,
-    "type": "dom"
+    "price": 1399000,
+    "area": 219,
+    "type": "dom",
+    "footprint": 137,
+    "otodom_id": "ID4CWvp"
   },
   "68426444": {
     "price": 1062950,
@@ -6036,8 +6048,9 @@
   },
   "dom-jednorodzinny-wolnostojacy-domaslaw-gm-kobierzyce-ID4D9S9": {
     "price": 1299000,
-    "area": null,
-    "type": "dom"
+    "area": 100,
+    "type": "dom",
+    "otodom_id": "ID4D9S9"
   },
   "piekny-dom-zadbany-i-czysty-dobra-energia-i-dusza-2022-rok-ID4D9UJ": {
     "price": 1075000,
@@ -6196,7 +6209,7 @@
   },
   "18Q0oE": {
     "price": 3300000,
-    "area": null,
+    "area": 240,
     "type": "dom"
   },
   "pol-blizniaka-w-okolicy-bielan-wroclawskich-ID4DbPf": {
@@ -6412,7 +6425,8 @@
   "68462987": {
     "price": 1499000,
     "area": 114,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4DglJ"
   },
   "96841569800067": {
     "price": 1750000,
@@ -6526,8 +6540,9 @@
   },
   "wyjatkowy-dom-320m-piekny-ogrod-wroclaw-ID4D1Jh": {
     "price": 2300000,
-    "area": null,
-    "type": "dom"
+    "area": 322,
+    "type": "dom",
+    "otodom_id": "ID4D1Jh"
   },
   "68469595": {
     "price": 1499000,
@@ -6535,9 +6550,10 @@
     "type": "dom"
   },
   "1cvQ29": {
-    "price": 1090000,
-    "area": null,
-    "type": "dom"
+    "price": 1080000,
+    "area": 171,
+    "type": "dom",
+    "footprint": 107
   },
   "bogdaszowice-smolec-krzeptow-katy-wroclawskie-ID3zzoP": {
     "price": 299000,
@@ -7241,8 +7257,9 @@
   },
   "dom-pod-lesem-4-pokoje-152-m-25min-od-wroclawia-gmina-miekinia-ID4DrDr": {
     "price": 949000,
-    "area": null,
-    "type": "dom"
+    "area": 106,
+    "type": "dom",
+    "otodom_id": "ID4DrDr"
   },
   "96762329000067": {
     "price": 1199000,
@@ -7331,8 +7348,9 @@
   },
   "dom-kardamon-luksusowy-dom-na-dzialce-1000m2-domaslaw-ID4BGjY": {
     "price": 3390000,
-    "area": null,
-    "type": "dom"
+    "area": 242,
+    "type": "dom",
+    "otodom_id": "ID4BGjY"
   },
   "68511454": {
     "price": 1284000,
@@ -7717,7 +7735,8 @@
   "68531363": {
     "price": 1250000,
     "area": 120,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Dy8z"
   },
   "68531073": {
     "price": 1180000,
@@ -7767,7 +7786,8 @@
   "68533167": {
     "price": 1550000,
     "area": 138,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4DyBF"
   },
   "68533057": {
     "price": 1070000,
@@ -8007,7 +8027,8 @@
   "68548146": {
     "price": 1449000,
     "area": 174,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4DCwg"
   },
   "9000062241": {
     "price": 1050000,
@@ -8290,9 +8311,11 @@
     "type": "dom"
   },
   "dom-z-garazem-otulony-zielenia-idealny-dla-twojej-rodziny-blisko-las-ID4DBob": {
-    "price": 2110000,
-    "area": null,
-    "type": "dom"
+    "price": 1999000,
+    "area": 216,
+    "type": "dom",
+    "footprint": 135,
+    "otodom_id": "ID4DBob"
   },
   "68567803": {
     "price": 995000,
@@ -8366,7 +8389,7 @@
   },
   "1bc9Ml": {
     "price": 1190000,
-    "area": null,
+    "area": 135,
     "type": "dom"
   },
   "68571592": {
@@ -8377,12 +8400,14 @@
   "68571365": {
     "price": 1390000,
     "area": 300,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4DIxL"
   },
   "komfortowy-dom-z-ogrodem-437m2-narozna-dzialka-ID4Bl46": {
     "price": 2600000,
-    "area": null,
-    "type": "dom"
+    "area": 437,
+    "type": "dom",
+    "otodom_id": "ID4Bl46"
   },
   "-ID4DI9P": {
     "price": 999000,
@@ -8395,9 +8420,11 @@
     "type": "dom"
   },
   "nowoczesny-dom-w-zabudowie-dwulokalowej-w-keblowicach-pod-wroclawiem-ID4Ck64": {
-    "price": 1200000,
-    "area": null,
-    "type": "dom"
+    "price": 1149000,
+    "area": 133,
+    "type": "dom",
+    "footprint": 83,
+    "otodom_id": "ID4Ck64"
   },
   "czesciowo-wykonczony-blizniak-przy-parku-krajobrazowym-katy-wro-ID4DAZQ": {
     "price": 899000,
@@ -8485,9 +8512,11 @@
     "type": "dom"
   },
   "reprezentacyjna-willa-z-ogrodem-borek-ul-raclawicka-ID4DKiK": {
-    "price": 5950000,
-    "area": null,
-    "type": "dom"
+    "price": 5390000,
+    "area": 400,
+    "type": "dom",
+    "footprint": 167,
+    "otodom_id": "ID4DKiK"
   },
   "9000062268": {
     "price": 1250000,
@@ -8537,7 +8566,8 @@
   "68584471": {
     "price": 1599000,
     "area": 190,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4DLX9"
   },
   "68583040": {
     "price": 799000,
@@ -8561,8 +8591,9 @@
   },
   "trzy-stodoly-wyjatkowy-dom-w-ozorowicach-z-wlasn-ID4DJdV": {
     "price": 2499000,
-    "area": null,
-    "type": "dom"
+    "area": 287,
+    "type": "dom",
+    "otodom_id": "ID4DJdV"
   },
   "9000062272": {
     "price": 879000,
@@ -8930,9 +8961,11 @@
     "type": "dom"
   },
   "nowoczesny-dom-szukalice-5-min-od-wroclawia-oltaszyn-ID4DSbZ": {
-    "price": 2590000,
-    "area": null,
-    "type": "dom"
+    "price": 2650000,
+    "area": 237,
+    "type": "dom",
+    "footprint": 148,
+    "otodom_id": "ID4DSbZ"
   },
   "68608169": {
     "price": 799000,
@@ -9186,8 +9219,9 @@
   },
   "elegancki-dom-parterowy-i-260-m-poludnie-wroclawia-ID4DW9w": {
     "price": 3999990,
-    "area": null,
-    "type": "dom"
+    "area": 260,
+    "type": "dom",
+    "otodom_id": "ID4DW9w"
   },
   "68621809": {
     "price": 799000,
@@ -9346,8 +9380,9 @@
   },
   "wolnostojacy-dom-po-kapitalnym-remoncie-ID4DYkc": {
     "price": 3500000,
-    "area": null,
-    "type": "dom"
+    "area": 200,
+    "type": "dom",
+    "otodom_id": "ID4DYkc"
   },
   "przestronny-dom-z-potencjalem-17-arow-po-termomodernizacji-ID4DOtH": {
     "price": 1140000,
@@ -9422,7 +9457,8 @@
   "68634304": {
     "price": 990000,
     "area": 119,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4DYUU"
   },
   "9000062316": {
     "price": 1200000,
@@ -9451,8 +9487,9 @@
   },
   "dom-wolnostojacy-35-km-od-wroclawia-ID4vBzQ": {
     "price": 1270000,
-    "area": null,
-    "type": "dom"
+    "area": 188,
+    "type": "dom",
+    "otodom_id": "ID4vBzQ"
   },
   "68635225": {
     "price": 619000,
@@ -9536,8 +9573,9 @@
   },
   "dom-z-duza-dzialka-pod-lasem-mrozow-gm-miekinia-150-m-12a-ID4E0zv": {
     "price": 999000,
-    "area": null,
-    "type": "dom"
+    "area": 150,
+    "type": "dom",
+    "otodom_id": "ID4E0zv"
   },
   "68639865": {
     "price": 699900,
@@ -9572,12 +9610,14 @@
   "68644444": {
     "price": 1229000,
     "area": 124,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4E1ys"
   },
   "68643437": {
     "price": 1290000,
     "area": 76,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4E1id"
   },
   "68641457": {
     "price": 1050000,
@@ -9781,8 +9821,9 @@
   },
   "nowoczesny-energoszczedny-dom-wolnostojacy-ID4wqfo": {
     "price": 869000,
-    "area": null,
-    "type": "dom"
+    "area": 130,
+    "type": "dom",
+    "otodom_id": "ID4wqfo"
   },
   "9000062334": {
     "price": 1400000,
@@ -10081,8 +10122,9 @@
   },
   "parterowy-przytulny-dom-pod-lasem-na-obrzezach-wroclawia-ID4E7lO": {
     "price": 1850000,
-    "area": null,
-    "type": "dom"
+    "area": 130,
+    "type": "dom",
+    "otodom_id": "ID4E7lO"
   },
   "1drTLb": {
     "price": 920000,
@@ -10141,8 +10183,9 @@
   },
   "wrocil-skrajny-z-garazem-jak-wolnostojacy-wszystkie-media-swiatlowod-ID4CPMD": {
     "price": 1069000,
-    "area": null,
-    "type": "dom"
+    "area": 101,
+    "type": "dom",
+    "otodom_id": "ID4CPMD"
   },
   "68386775": {
     "price": 1790000,
@@ -10177,7 +10220,8 @@
   "68685224": {
     "price": 1390000,
     "area": 1065,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Ecac"
   },
   "9000062360": {
     "price": 1149000,
@@ -10186,7 +10230,7 @@
   },
   "1dw2OW": {
     "price": 3900000,
-    "area": null,
+    "area": 544,
     "type": "dom"
   },
   "68686562": {
@@ -10271,8 +10315,9 @@
   },
   "duzy-dom-do-odswiezenia-na-oltaszynie-wroclaw-ID4vw6Q": {
     "price": 2400000,
-    "area": null,
-    "type": "dom"
+    "area": 240,
+    "type": "dom",
+    "otodom_id": "ID4vw6Q"
   },
   "68693039": {
     "price": 989000,
@@ -10282,7 +10327,8 @@
   "68693037": {
     "price": 919000,
     "area": 80,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Eecd"
   },
   "68637369": {
     "price": 1584450,
@@ -10347,7 +10393,8 @@
   "68033221": {
     "price": 1200000,
     "area": 270,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Bsy1"
   },
   "68696238": {
     "price": 893000,
@@ -10396,8 +10443,9 @@
   },
   "nowoczesny-dom-modulowy-130-m-dzialka-1000-m-kotowice-ID4EeGc": {
     "price": 869000,
-    "area": null,
-    "type": "dom"
+    "area": 130,
+    "type": "dom",
+    "otodom_id": "ID4EeGc"
   },
   "1dvbPW": {
     "price": 1700000,
@@ -10412,12 +10460,14 @@
   "68703290": {
     "price": 1350000,
     "area": 134,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EgRA"
   },
   "68701347": {
     "price": 1739000,
     "area": 198,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Egmf"
   },
   "68701149": {
     "price": 1370000,
@@ -10481,8 +10531,9 @@
   },
   "oltaszyn-dom-wolnostojacy-6-pokoi-garaz-okazja-ID4EbBB": {
     "price": 1899000,
-    "area": null,
-    "type": "dom"
+    "area": 246,
+    "type": "dom",
+    "otodom_id": "ID4EbBB"
   },
   "68707858": {
     "price": 849000,
@@ -10761,8 +10812,9 @@
   },
   "wroclaw-zorawina-suchy-dwor-piekny-dom-ogrod-taras-zero-prowizji-ID4CPM9": {
     "price": 1799900,
-    "area": null,
-    "type": "dom"
+    "area": 160,
+    "type": "dom",
+    "otodom_id": "ID4CPM9"
   },
   "szczodre-domy-dom-4-pok-1-11-ID4E8Wj": {
     "price": 820000,
@@ -10817,7 +10869,8 @@
   "68724262": {
     "price": 905000,
     "area": 80,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EmjQ"
   },
   "9000062395": {
     "price": 1199000,
@@ -10826,8 +10879,9 @@
   },
   "komfortowy-dom-parterowy-z-pieknym-ogrodem-gotowy-do-zamieszkania-ID4EnhJ": {
     "price": 1850000,
-    "area": null,
-    "type": "dom"
+    "area": 195,
+    "type": "dom",
+    "otodom_id": "ID4EnhJ"
   },
   "dom-wolnostojacy-90m2-3-pok-garaz-dzialka-500m2-ID4DBdH": {
     "price": 935000,
@@ -10857,7 +10911,8 @@
   "68728673": {
     "price": 1199800,
     "area": 131,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EnsZ"
   },
   "68729903": {
     "price": 1449000,
@@ -10931,13 +10986,15 @@
   },
   "wolnostojacy-5m-ogrod-piwnica-loggia-2xmp-tylko-u-nas-ID4E93h": {
     "price": 1950000,
-    "area": null,
-    "type": "dom"
+    "area": 147,
+    "type": "dom",
+    "otodom_id": "ID4E93h"
   },
   "68733734": {
     "price": 1749900,
     "area": 188,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EoMC"
   },
   "9000062407": {
     "price": 989000,
@@ -11002,7 +11059,8 @@
   "68739288": {
     "price": 1070000,
     "area": 97,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Eqec"
   },
   "9000062411": {
     "price": 1350000,
@@ -11026,8 +11084,9 @@
   },
   "parterowy-dom-i-garaz-bez-2-pcc-faktura-vat-i-wysoki-standard-ID4Er5A": {
     "price": 1680000,
-    "area": null,
-    "type": "dom"
+    "area": 118,
+    "type": "dom",
+    "otodom_id": "ID4Er5A"
   },
   "68743390": {
     "price": 1350000,
@@ -11050,9 +11109,11 @@
     "type": "dom"
   },
   "68743694": {
-    "price": 1720000,
-    "area": 235,
-    "type": "dom"
+    "price": 1699000,
+    "area": 230,
+    "type": "dom",
+    "footprint": 144,
+    "otodom_id": "ID4Erng"
   },
   "9000062413": {
     "price": 1364000,
@@ -11081,8 +11142,9 @@
   },
   "wroclaw-kobierzyce-pelczyce-dom-wolnostojacy-ogrod-bez-prowizji-ID4ErRZ": {
     "price": 1749900,
-    "area": null,
-    "type": "dom"
+    "area": 167,
+    "type": "dom",
+    "otodom_id": "ID4ErRZ"
   },
   "9000062415": {
     "price": 1449000,
@@ -11102,7 +11164,8 @@
   "68747787": {
     "price": 1299000,
     "area": 168,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4Esrh"
   },
   "68747783": {
     "price": 799000,
@@ -11181,8 +11244,9 @@
   },
   "wyjatkowy-dom-w-zimowej-odslonie-kadlub-gmina-miekinia-6pokoi-280m2-ID4EsVE": {
     "price": 1480000,
-    "area": null,
-    "type": "dom"
+    "area": 280,
+    "type": "dom",
+    "otodom_id": "ID4EsVE"
   },
   "9000062421": {
     "price": 1200000,
@@ -11192,7 +11256,8 @@
   "68749883": {
     "price": 1200000,
     "area": 240,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EsZ5"
   },
   "9000062422": {
     "price": 799000,
@@ -11211,8 +11276,9 @@
   },
   "dom-parterowy-wroclaw-psie-pole-zgorzelisko-parter-ID4tBtQ": {
     "price": 1090000,
-    "area": null,
-    "type": "dom"
+    "area": 73,
+    "type": "dom",
+    "otodom_id": "ID4tBtQ"
   },
   "tylko-u-nas-dom-280-m2-przy-lesie-i-jeziorze-ID4vlPA": {
     "price": 2300000,
@@ -11257,12 +11323,14 @@
   "68752228": {
     "price": 1400000,
     "area": 196,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EtAU"
   },
   "68752178": {
     "price": 1480000,
     "area": 166,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4EtA6"
   },
   "68752040": {
     "price": 799000,
@@ -11281,8 +11349,9 @@
   },
   "przestrony-dom-zerniki-male-ID4EtfS": {
     "price": 2500000,
-    "area": null,
-    "type": "dom"
+    "area": 263,
+    "type": "dom",
+    "otodom_id": "ID4EtfS"
   },
   "68753295": {
     "price": 749000,
@@ -11343,5 +11412,183 @@
     "price": 990000,
     "area": 90,
     "type": "dom"
+  },
+  "68756851": {
+    "price": 1050000,
+    "area": 127,
+    "type": "dom",
+    "footprint": 93,
+    "otodom_id": "ID4EuNt"
+  },
+  "68036692": {
+    "price": 1399000,
+    "area": 436,
+    "type": "dom",
+    "footprint": 182,
+    "otodom_id": "ID4Bts0"
+  },
+  "67753490": {
+    "price": 1360000,
+    "area": 177,
+    "type": "dom",
+    "footprint": 74,
+    "otodom_id": "ID4AhMe"
+  },
+  "67352686": {
+    "price": 1500000,
+    "area": 300,
+    "type": "dom",
+    "footprint": 188,
+    "otodom_id": "ID4yBwE"
+  },
+  "65778015": {
+    "price": 1799000,
+    "area": 354,
+    "type": "dom",
+    "footprint": 148,
+    "otodom_id": "ID4rZRJ"
+  },
+  "EOW1Q": {
+    "price": 3999999,
+    "area": 400,
+    "type": "dom",
+    "footprint": 167
+  },
+  "1dG3Qz": {
+    "price": 2599000,
+    "area": 280,
+    "type": "dom",
+    "footprint": 175
+  },
+  "ID4EnuI": {
+    "price": 1839000,
+    "area": 184,
+    "type": "dom",
+    "footprint": 115,
+    "otodom_id": "ID4EnuI"
+  },
+  "1b3CsP": {
+    "price": 2500000,
+    "area": 500,
+    "type": "dom",
+    "footprint": 208
+  },
+  "ID4CusB": {
+    "price": 1380000,
+    "area": 220,
+    "type": "dom",
+    "footprint": 138,
+    "otodom_id": "ID4CusB"
+  },
+  "ID4EnGu": {
+    "price": 849999,
+    "area": 215,
+    "type": "dom",
+    "footprint": 90,
+    "otodom_id": "ID4EnGu"
+  },
+  "ID4EkHw": {
+    "price": 1749000,
+    "area": 190,
+    "type": "dom",
+    "footprint": 119,
+    "otodom_id": "ID4EkHw"
+  },
+  "ID4EkqT": {
+    "price": 2990001,
+    "area": 322,
+    "type": "dom",
+    "footprint": 201,
+    "otodom_id": "ID4EkqT"
+  },
+  "ID4CVdX": {
+    "price": 9900000,
+    "area": 400,
+    "type": "dom",
+    "footprint": 230,
+    "otodom_id": "ID4CVdX"
+  },
+  "ID4Doxf": {
+    "price": 3630000,
+    "area": 261,
+    "type": "dom",
+    "footprint": 326,
+    "otodom_id": "ID4Doxf"
+  },
+  "ID4Ej05": {
+    "price": 1199700,
+    "area": 238,
+    "type": "dom",
+    "otodom_id": "ID4Ej05"
+  },
+  "ID4DFI5": {
+    "price": 2090000,
+    "area": 200,
+    "type": "dom",
+    "footprint": 125,
+    "otodom_id": "ID4DFI5"
+  },
+  "ID4CvRh": {
+    "price": 2990000,
+    "area": 250,
+    "type": "dom",
+    "footprint": 104,
+    "otodom_id": "ID4CvRh"
+  },
+  "ID4CTdo": {
+    "price": 1200000,
+    "area": 150,
+    "type": "dom",
+    "footprint": 94,
+    "otodom_id": "ID4CTdo"
+  },
+  "ID4v7Eo": {
+    "price": 1289000,
+    "area": 147,
+    "type": "dom",
+    "footprint": 92,
+    "otodom_id": "ID4v7Eo"
+  },
+  "ID4DbCi": {
+    "price": 1495000,
+    "area": 223,
+    "type": "dom",
+    "footprint": 279,
+    "otodom_id": "ID4DbCi"
+  },
+  "ID4Dksw": {
+    "price": 3499000,
+    "area": 424,
+    "type": "dom",
+    "footprint": 177,
+    "otodom_id": "ID4Dksw"
+  },
+  "ID4ABgl": {
+    "price": 3590000,
+    "area": 230,
+    "type": "dom",
+    "footprint": 144,
+    "otodom_id": "ID4ABgl"
+  },
+  "ID4DJwa": {
+    "price": 1150000,
+    "area": 147,
+    "type": "dom",
+    "footprint": 61,
+    "otodom_id": "ID4DJwa",
+    "rejected": true
+  },
+  "ID4DIuD": {
+    "price": 2100000,
+    "area": 172,
+    "type": "dom",
+    "footprint": 108,
+    "otodom_id": "ID4DIuD"
+  },
+  "ID4Dv5B": {
+    "price": 2999000,
+    "area": 173,
+    "type": "dom",
+    "otodom_id": "ID4Dv5B"
   }
 }
