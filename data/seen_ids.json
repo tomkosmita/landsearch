@@ -11590,5 +11590,12 @@
     "area": 173,
     "type": "dom",
     "otodom_id": "ID4Dv5B"
+  },
+  "ID4DlBI": {
+    "price": 950000,
+    "area": 131,
+    "type": "dom",
+    "footprint": 82,
+    "otodom_id": "ID4DlBI"
   }
 }
