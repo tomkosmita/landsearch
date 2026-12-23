@@ -12,14 +12,23 @@
   "dzialka-901-m-brzezia-laka-natura-2000-atrakcyjna-lokalizacja-ID4BlrM": {},
   "1aGZtg": {},
   "18XHcA": {},
-  "pieknie-polozona-dzialka-budowlana-pod-wroclawiem-mpzp-ID4yGlw": {},
+  "pieknie-polozona-dzialka-budowlana-pod-wroclawiem-mpzp-ID4yGlw": {
+    "price": 398000,
+    "area": 1327,
+    "type": "dzialka",
+    "otodom_id": "ID4yGlw"
+  },
   "1aiJbh": {},
   "1b5TTQ": {},
   "1b4GkU": {},
   "sprzedam-dzialke-budowlana-w-wilkszynie-ID4AQYS": {},
   "dzialka-budowlana-na-osiedlu-podkowa-lesna-nadolice-wielkie-ID4A7wD": {},
   "dzialka-budowlana-w-miekini-ul-sloneczna-media-blisko-wroclawia-ID4BEN5": {},
-  "1308Ko": {},
+  "1308Ko": {
+    "price": 300000,
+    "area": 1150,
+    "type": "dzialka"
+  },
   "1b440E": {},
   "1b43tm": {},
   "dzialka-budowlana-wroclaw-399-000zl-lutynia-1100m2-ID4bK8m": {},
@@ -68,9 +77,19 @@
   "67845124": {},
   "66658805": {},
   "67477167": {},
-  "65538430": {},
+  "65538430": {
+    "price": 350000,
+    "area": 1194,
+    "type": "dzialka",
+    "otodom_id": "ID4qZxs"
+  },
   "65428996": {},
-  "42885725": {},
+  "42885725": {
+    "price": 499000,
+    "area": 961,
+    "type": "dzialka",
+    "otodom_id": "ID2TVxf"
+  },
   "96812509300067": {},
   "96726398500067": {
     "price": 600000,
@@ -146,7 +165,7 @@
   },
   "1b84fh": {
     "price": 240000,
-    "area": null,
+    "area": 1363,
     "type": "dzialka"
   },
   "1aqGp1": {
@@ -246,7 +265,9 @@
   },
   "68159825": {
     "price": 329000,
-    "area": 885
+    "area": 885,
+    "type": "dzialka",
+    "otodom_id": "ID4BZu1"
   },
   "96815982500067": {
     "price": 329000,
@@ -821,7 +842,7 @@
   },
   "NTdvP": {
     "price": 114000,
-    "area": null,
+    "area": 1000,
     "type": "dzialka"
   },
   "1a4Mxo": {
@@ -1642,7 +1663,7 @@
   },
   "188Jy5": {
     "price": 240000,
-    "area": null,
+    "area": 1000,
     "type": "dzialka"
   },
   "68202544": {
@@ -2804,7 +2825,8 @@
   "68254054": {
     "price": 530000,
     "area": 875,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4CnZQ"
   },
   "96825405400067": {
     "price": 490000,
@@ -2960,7 +2982,7 @@
   },
   "1aK6el": {
     "price": 200000,
-    "area": null,
+    "area": 1100,
     "type": "dzialka"
   },
   "komfortowy-dom-z-pieknym-ogrodem-w-pelczycach-bez-prowizji-ID4Cjo8": {
@@ -4103,7 +4125,7 @@
   },
   "1bTCRC": {
     "price": 360000,
-    "area": null,
+    "area": 973,
     "type": "dzialka"
   },
   "parterowy-dom-z-basenem-dzialka-1832m-6-min-wroclaw-ID4CFM0": {
@@ -4930,7 +4952,8 @@
   "68369018": {
     "price": 475000,
     "area": 1275,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4CRU6"
   },
   "96836901800067": {
     "price": 475000,
@@ -5110,7 +5133,8 @@
   "68384157": {
     "price": 499000,
     "area": 2209,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4CWQh"
   },
   "68384072": {
     "price": 510000,
@@ -5770,7 +5794,7 @@
   },
   "1cky35": {
     "price": 253890,
-    "area": null,
+    "area": 806,
     "type": "dzialka"
   },
   "68422363": {
@@ -5893,7 +5917,7 @@
   },
   "1cmTNl": {
     "price": 185000,
-    "area": null,
+    "area": 1032,
     "type": "dzialka"
   },
   "1cne3o": {
@@ -6129,8 +6153,9 @@
   },
   "dzialka-z-domem-w-budowie-prezyce-1600-m2-ID4DaLI": {
     "price": 345000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1600,
+    "type": "dzialka",
+    "otodom_id": "ID4DaLI"
   },
   "nowoczesne-domy-garaz-ogrod-m-postojowe-ID4ChTA": {
     "price": 750000,
@@ -6295,7 +6320,8 @@
   "68456524": {
     "price": 534000,
     "area": 891,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4DeFu"
   },
   "96845652400067": {
     "price": 534000,
@@ -6588,7 +6614,8 @@
   "68472850": {
     "price": 389000,
     "area": 1041,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4DiUO"
   },
   "96847285000067": {
     "price": 389000,
@@ -7037,7 +7064,7 @@
   },
   "1cDuIF": {
     "price": 399000,
-    "area": null,
+    "area": 1500,
     "type": "dzialka"
   },
   "68497811": {
@@ -7278,7 +7305,7 @@
   },
   "1cGi94": {
     "price": 160000,
-    "area": null,
+    "area": 2589,
     "type": "dzialka"
   },
   "1cGe9d": {
@@ -7293,8 +7320,9 @@
   },
   "dzialka-budowlana-w-szewcach-pod-wroclawiem-1000mkw-ID4Dpxv": {
     "price": 450000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1000,
+    "type": "dzialka",
+    "otodom_id": "ID4Dpxv"
   },
   "nowy-dom-109-63-m2-garaz-ogrodek-15-min-do-centrum-wroclawia-ID4Df7E": {
     "price": 985000,
@@ -7514,7 +7542,7 @@
   },
   "1cKwcr": {
     "price": 225000,
-    "area": null,
+    "area": 1125,
     "type": "dzialka"
   },
   "9000062217": {
@@ -7941,7 +7969,7 @@
   },
   "1cQteo": {
     "price": 380000,
-    "area": null,
+    "area": 1000,
     "type": "dzialka"
   },
   "9000062237": {
@@ -8097,8 +8125,9 @@
   },
   "dzialka-budowlana-miejscowosc-swiete-gmina-sroda-slaska-ID4DDQZ": {
     "price": 200000,
-    "area": null,
-    "type": "dzialka"
+    "area": 900,
+    "type": "dzialka",
+    "otodom_id": "ID4DDQZ"
   },
   "9000062245": {
     "price": 389000,
@@ -8370,7 +8399,8 @@
   "68570663": {
     "price": 549000,
     "area": 1613,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4DImr"
   },
   "9000062261": {
     "price": 1285000,
@@ -8545,7 +8575,7 @@
   },
   "1d2OV5": {
     "price": 300000,
-    "area": null,
+    "area": 924,
     "type": "dzialka"
   },
   "1d2LZ2": {
@@ -8737,8 +8767,9 @@
   },
   "dzialka-budowlana-12-arow-pelne-media-3-km-od-wroclawia-pkp-ID4DHMR": {
     "price": 399000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1200,
+    "type": "dzialka",
+    "otodom_id": "ID4DHMR"
   },
   "9000062280": {
     "price": 1375000,
@@ -9144,7 +9175,7 @@
   },
   "1dbmeW": {
     "price": 139000,
-    "area": null,
+    "area": 1002,
     "type": "dzialka"
   },
   "9000062301": {
@@ -9255,8 +9286,9 @@
   },
   "zagrodowa-mpzp-pozw-na-bud-dla-osoby-fizycznej-nie-bedacej-rolnikiem-ID4D2UU": {
     "price": 370000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1850,
+    "type": "dzialka",
+    "otodom_id": "ID4D2UU"
   },
   "9000062305": {
     "price": 1499000,
@@ -9431,8 +9463,9 @@
   },
   "twoja-oaza-spokoju-w-miekini-malownicza-dzialka-1338-m-blisko-pkp-ID4CRsR": {
     "price": 499000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1338,
+    "type": "dzialka",
+    "otodom_id": "ID4CRsR"
   },
   "9000062315": {
     "price": 1200000,
@@ -9553,8 +9586,9 @@
   },
   "ostatnie-3-dzialki-budowlane-przy-katach-wroclawskich-25-min-wroclaw-ID4uRnM": {
     "price": 220000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1007,
+    "type": "dzialka",
+    "otodom_id": "ID4uRnM"
   },
   "9000062322": {
     "price": 1200000,
@@ -9716,8 +9750,9 @@
   },
   "dzialki-pod-wroclawiem-15minut-media-w-drodze-11-5a-oraz-14a-ID4E3S9": {
     "price": 389000,
-    "area": null,
-    "type": "dzialka"
+    "area": 1161,
+    "type": "dzialka",
+    "otodom_id": "ID4E3S9"
   },
   "9000062329": {
     "price": 1229000,
@@ -9958,7 +9993,8 @@
   "68664370": {
     "price": 499000,
     "area": 891,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4E6JQ"
   },
   "9000062342": {
     "price": 699999,
@@ -10200,7 +10236,8 @@
   "68685159": {
     "price": 499000,
     "area": 1000,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Ec99"
   },
   "9000062359": {
     "price": 1250000,
@@ -10261,17 +10298,20 @@
   "68688552": {
     "price": 499000,
     "area": 1000,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Ed1S"
   },
   "68688551": {
     "price": 499000,
     "area": 1011,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Ed1R"
   },
   "68688553": {
     "price": 499000,
     "area": 1000,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Ed1T"
   },
   "9000062363": {
     "price": 959000,
@@ -10301,7 +10341,8 @@
   "68692843": {
     "price": 444000,
     "area": 1200,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Ee95"
   },
   "9000062365": {
     "price": 699900,
@@ -10423,13 +10464,14 @@
   },
   "1dyovQ": {
     "price": 320000,
-    "area": null,
+    "area": 2700,
     "type": "dzialka"
   },
   "68702290": {
     "price": 499000,
     "area": 1650,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4EgBs"
   },
   "9000062372": {
     "price": 1350000,
@@ -10477,7 +10519,8 @@
   "68703862": {
     "price": 398000,
     "area": 1120,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Eh0O"
   },
   "9000062374": {
     "price": 1584450,
@@ -10521,8 +10564,9 @@
   },
   "piekna-dzialka-970-m-szukalice-cisza-zielen-i-bliskosc-wroclawia-ID4EhLy": {
     "price": 450000,
-    "area": null,
-    "type": "dzialka"
+    "area": 930,
+    "type": "dzialka",
+    "otodom_id": "ID4EhLy"
   },
   "9000062376": {
     "price": 849000,
@@ -10633,7 +10677,8 @@
   "68713530": {
     "price": 350000,
     "area": 1011,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4EjvK"
   },
   "9000062384": {
     "price": 1290000,
@@ -10697,13 +10742,14 @@
   },
   "1dDiNB": {
     "price": 123800,
-    "area": null,
+    "area": 1238,
     "type": "dzialka"
   },
   "68716774": {
     "price": 550000,
     "area": 800,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Ekn4"
   },
   "9000062387": {
     "price": 949000,
@@ -10763,12 +10809,14 @@
   "68725745": {
     "price": 495000,
     "area": 1100,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4EmHL"
   },
   "68725723": {
     "price": 366000,
     "area": 813,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4EmHp"
   },
   "9000062393": {
     "price": 799000,
@@ -11224,7 +11272,7 @@
   },
   "1dMMYR": {
     "price": 256000,
-    "area": null,
+    "area": 1048,
     "type": "dzialka"
   },
   "9000062419": {
@@ -11288,7 +11336,8 @@
   "68740074": {
     "price": 595000,
     "area": 1000,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4EqqS"
   },
   "9000062424": {
     "price": 1099000,
@@ -11370,7 +11419,7 @@
   },
   "1dP4sD": {
     "price": 400000,
-    "area": null,
+    "area": 1176,
     "type": "dzialka"
   },
   "68756053": {
@@ -11381,7 +11430,8 @@
   "68754980": {
     "price": 499980,
     "area": 1000,
-    "type": "dzialka"
+    "type": "dzialka",
+    "otodom_id": "ID4Euji"
   },
   "9000062429": {
     "price": 945000,
