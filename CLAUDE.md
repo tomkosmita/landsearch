@@ -2,9 +2,9 @@
 
 ## Co robi ten projekt
 
-Scraper domów wolnostojących (OLX + Otodom) w okolicach zachodniej części Wrocławia. Uruchamia się co 6h przez GitHub Actions i wysyła powiadomienia Telegram tylko o nowych lub zmienionych ogłoszeniach (zmiana ceny / powierzchni). Dostępny też ręczny workflow do podglądu ostatnich ogłoszeń bez modyfikowania stanu.
+Scraper domów wolnostojących i działek budowlanych z kanalizacją (OLX + Otodom) w okolicach zachodniej części Wrocławia. Uruchamia się co 6h przez GitHub Actions i wysyła powiadomienia Telegram tylko o nowych lub zmienionych ogłoszeniach (zmiana ceny / powierzchni). Dostępny też ręczny workflow do podglądu ostatnich ogłoszeń bez modyfikowania stanu.
 
-Wyszukiwanie działek (OLX, Otodom, licytacje komornicze, BIP Wrocław) jest od 2026-12-23 **wyłączone, ale kod został**: `SEARCH_PLOTS = True` w `scraper/config.py` przywraca je w całości.
+Licytacje komornicze i BIP Wrocław są od 2026-12-23 **wyłączone, ale kod został**: `SEARCH_AUCTIONS = True` w `scraper/config.py` (kanalizacji się dla nich nie sprawdza, bo źródła jej nie podają).
 
 ## Kryteria (`scraper/config.py`)
 
@@ -12,6 +12,8 @@ Wyszukiwanie działek (OLX, Otodom, licytacje komornicze, BIP Wrocław) jest od 
 - Portale nie mają pola z podstawą. `criteria.py` bierze „powierzchnię zabudowy” z opisu, a gdy jej nie ma, szacuje: powierzchnia / kondygnacje / 0,8. Brak danych = ogłoszenie przechodzi (z adnotacją w wiadomości).
 - Zabudowa wolnostojąca jest filtrowana w URL-ach (`builttype=wolnostojacy` na OLX, `buildingType=[DETACHED]` na Otodom).
 - Odrzucone trafiają do `seen_ids.json` z `"rejected": true` i `footprint`; po poluzowaniu progu zostaną wysłane jako nowe.
+- Działki: od 800 m² i **musi być kanalizacja**. `criteria.sewage()` łączy opis z polem „Media” Otodom; opis wygrywa (brak / dopiero planowana / szambo = odrzucone). Kanalizacja w drodze lub w pobliżu liczy się jako „jest”, a cytat z ogłoszenia trafia do wiadomości. Ogłoszenie, które milczy o kanalizacji, jest odrzucane; zmienia to `SEND_IF_SEWAGE_UNKNOWN`.
+- Limity ceny działek (OLX 500 tys., Otodom 600 tys.) i filtr „tylko prywatne” na OLX są w `PLOT_SEARCH_URL`.
 
 ## Branch roboczy
 

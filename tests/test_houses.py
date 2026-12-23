@@ -35,7 +35,6 @@ class TestFootprint(unittest.TestCase):
     def test_threshold(self):
         self.assertIsNone(rejection("dom", 112, 70))
         self.assertIsNotNone(rejection("dom", 110, 69))
-        self.assertIsNone(rejection("dzialka", 10, 10))
 
     def test_total_area_threshold_is_switchable(self):
         with mock.patch.multiple(config, MIN_FOOTPRINT_M2=None, MIN_AREA_M2=70):

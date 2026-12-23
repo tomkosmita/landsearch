@@ -8,12 +8,21 @@ from scraper.sources.otodom import HOUSE_SEARCH_URL as OTODOM_HOUSE_URL
 from scraper.sources.otodom import OtodomSource
 
 SEARCH_HOUSES = True
-SEARCH_PLOTS = False  # True brings back plots: OLX, Otodom, bailiff auctions, BIP
+SEARCH_PLOTS = True  # building plots on OLX and Otodom
+SEARCH_AUCTIONS = False  # plots from bailiff auctions and Wrocław city tenders
 
 # Minimum footprint of the house in m² ("w podstawie"). None turns it off.
 MIN_FOOTPRINT_M2 = 70
 # Minimum total floor area in m², independent of the footprint. None turns it off.
 MIN_AREA_M2 = None
+
+# Minimum plot size in m². The portal URLs also ask for at least 800, so going
+# lower means changing PLOT_SEARCH_URL in both sources too.
+MIN_PLOT_AREA_M2 = 800
+# A plot must have mains sewerage according to the ad.
+REQUIRE_SEWAGE = True
+# What to do when the ad says nothing about sewerage: True sends it anyway.
+SEND_IF_SEWAGE_UNKNOWN = False
 
 
 def build_sources() -> list:
@@ -26,5 +35,7 @@ def build_sources() -> list:
             OlxSource(search_url=OLX_HOUSE_URL, property_type="dom", default_title="Dom wolnostojący"),
         ]
     if SEARCH_PLOTS:
-        sources += [OlxSource(), OtodomSource(), LicytacjeSource(), BipWroclawSource()]
+        sources += [OtodomSource(), OlxSource()]
+    if SEARCH_AUCTIONS:
+        sources += [LicytacjeSource(), BipWroclawSource()]
     return sources

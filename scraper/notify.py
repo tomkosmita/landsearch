@@ -1,3 +1,4 @@
+import html
 import logging
 import time
 from typing import Dict, List, Optional, Tuple
@@ -31,6 +32,13 @@ def _fmt_footprint(listing: Listing) -> str:
     if listing.footprint_stated:
         return f"🏠 Podstawa: {listing.footprint} m² (z opisu)\n"
     return f"🏠 Podstawa: ok. {listing.footprint} m² (szacunek)\n"
+
+
+def _fmt_sewage(listing: Listing) -> str:
+    """What a plot ad says about sewerage; empty when it was not checked."""
+    if not listing.sewage_quote:
+        return ""
+    return f"🔎 Kanalizacja wg ogłoszenia: „{html.escape(listing.sewage_quote)}”\n"
 
 
 def _fmt_utilities(u: dict) -> str:
@@ -119,7 +127,8 @@ def format_message(
         f"📍 {listing.location}\n"
         f"{details}\n"
         f"{_fmt_footprint(listing)}"
-        f"{_fmt_utilities(listing.utilities)}\n\n"
+        f"{_fmt_utilities(listing.utilities)}\n"
+        f"{_fmt_sewage(listing)}\n"
         f'<a href="{listing.url}">Zobacz ogłoszenie ›</a>'
     )
 

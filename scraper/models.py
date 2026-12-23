@@ -18,3 +18,5 @@ class Listing:
     description: str = ""
     footprint: Optional[int] = None  # m²
     footprint_stated: bool = False  # True: given in the ad, False: estimated
+    sewage: Optional[str] = None  # plots: "yes" | "no" | "planned" | "unknown"; None = not checked
+    sewage_quote: str = ""  # the part of the ad that says so

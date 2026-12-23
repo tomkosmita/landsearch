@@ -61,7 +61,7 @@ def make_snapshot(listing) -> Snapshot:
         "area": listing.area,
         "type": getattr(listing, "property_type", "dzialka"),
     }
-    for field in ("footprint", "otodom_id"):
+    for field in ("footprint", "sewage", "otodom_id"):
         if getattr(listing, field, None):
             snapshot[field] = getattr(listing, field)
     return snapshot

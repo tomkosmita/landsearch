@@ -38,7 +38,7 @@ def _select(groups: list[list], limit: int) -> list[Listing]:
                 continue
             handled.add(listing.otodom_id)
             enrich(listing, source)
-            if rejection(listing.property_type, listing.area, listing.footprint):
+            if rejection(listing.property_type, listing.area, listing.footprint, listing.sewage):
                 continue
             result.append(listing)
             if len(result) >= limit:

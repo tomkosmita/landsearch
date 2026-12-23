@@ -2,13 +2,14 @@ import json
 import logging
 import re
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from curl_cffi import requests
 from bs4 import BeautifulSoup
 
 from scraper.models import Listing
 from scraper.sources.base import BaseSource
+from scraper.sources.otodom import OtodomSource
 
 logger = logging.getLogger(__name__)
 
@@ -302,11 +303,14 @@ class OlxSource(BaseSource):
         # No coordinates — allow through (better to include than miss)
         return True
 
-    def fetch_utilities(self, url: str) -> Dict[str, bool]:
+    def fetch_utilities(self, url: str) -> Dict[str, Any]:
         time.sleep(1)
         html = self._get_html(url)
         if html is None:
             return {}
+
+        if "otodom.pl/" in url:  # cross-posted ad
+            return OtodomSource().parse_details(html)
 
         soup = BeautifulSoup(html, "lxml")
         page_text = soup.get_text(" ", strip=True).lower()

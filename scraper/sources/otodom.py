@@ -19,7 +19,8 @@ PLOT_SEARCH_URL = (
     "?limit=36"
     "&priceMax=600000"
     "&plotType=%5BBUILDING%5D"
-    "&by=DEFAULT&direction=DESC"
+    "&areaMin=800"
+    "&by=LATEST&direction=DESC"
     "&viewType=listing"
     "&mapBounds=17.06485494854292%2C51.26690848997079%2C16.737325051457084%2C51.03259538286027"
     "&geometry=e_cwHg%7CifBg%5EoMkj%40_k%40sjDsgG%7DWcQgm%40_Om%5ClDoq%40lWcVxX_Qd%5Cy%5EfkBkZrdEp_%40rtHziBr%7EG%7Cb%40tr%40faAjm%40jfAhFfzAoWj%7DEenBlu%40is%40%7CcDihGrGgd%40qEimAoc%40wiBeSaYqr%40_QamCpEacB_V"
@@ -223,9 +224,10 @@ class OtodomSource(BaseSource):
     def fetch_utilities(self, url: str) -> Dict[str, Any]:
         time.sleep(1)
         html = self._get_html(url)
-        if html is None:
-            return {}
+        return self.parse_details(html) if html else {}
 
+    def parse_details(self, html: str) -> Dict[str, Any]:
+        """Read utilities and details from an ad page (also used for OLX cross-posts)."""
         soup = BeautifulSoup(html, "lxml")
 
         # Try __NEXT_DATA__ first (structured, reliable)
@@ -244,6 +246,7 @@ class OtodomSource(BaseSource):
                     "_storeys": self._storeys(target),
                 }
                 media = target.get("Media_types")
+                details["_media"] = media
                 if media:
                     return {k: k in media for k in UTILITY_PATTERNS} | details
                 # Look in characteristics / features / description
