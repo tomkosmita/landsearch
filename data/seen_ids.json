@@ -11325,13 +11325,23 @@
     "type": "dom"
   },
   "-ID4EuvI": {
-    "price": 1750000,
+    "price": 1800000,
     "area": null,
     "type": "dom"
   },
   "68755058": {
     "price": 799000,
     "area": 104,
+    "type": "dom"
+  },
+  "9000062430": {
+    "price": 1250000,
+    "area": 152,
+    "type": "dom"
+  },
+  "68756770": {
+    "price": 990000,
+    "area": 90,
     "type": "dom"
   }
 }
