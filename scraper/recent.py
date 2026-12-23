@@ -22,7 +22,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-MAX_LISTINGS = 15
+MAX_LISTINGS = int(os.environ.get("LIMIT") or 15)
+PROPERTY_TYPE = os.environ.get("PROPERTY_TYPE", "")  # "dom", "dzialka" or empty for both
 
 
 def _select(groups: list[list], limit: int) -> list[Listing]:
@@ -55,6 +56,8 @@ def main() -> None:
 
     per_source_listings: list[list] = []
     for source in build_sources():
+        if PROPERTY_TYPE and getattr(source, "property_type", "dzialka") != PROPERTY_TYPE:
+            continue
         name = type(source).__name__
         try:
             listings = source.fetch_listings()

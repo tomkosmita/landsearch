@@ -2,6 +2,16 @@ name: Recent Listings (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      property_type:
+        description: 'Co wysłać (puste = domy i działki)'
+        type: choice
+        options: ['', dom, dzialka]
+        default: ''
+      limit:
+        description: 'Ile ogłoszeń najwyżej'
+        type: number
+        default: 15
 
 permissions:
   contents: read
@@ -20,8 +30,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Send 15 most recent listings
+      - name: Send most recent listings
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PROPERTY_TYPE: ${{ inputs.property_type }}
+          LIMIT: ${{ inputs.limit }}
         run: python -m scraper.recent

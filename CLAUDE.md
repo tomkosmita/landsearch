@@ -113,7 +113,7 @@ data/
 .github/workflows/
   scrape.yml       # Cron co 6h, write permissions, commit seen_ids.json
   daily_summary.yml    # Podsumowanie raz dziennie o 18:00 (Europe/Warsaw)
-  recent_listings.yml  # Ręczny (workflow_dispatch), read-only, wysyła 15 ostatnich
+  recent_listings.yml  # Ręczny (workflow_dispatch), read-only, wysyła ostatnie (domyślnie 15; wejścia property_type i limit)
 ```
 
 ## Pliki kluczowe
