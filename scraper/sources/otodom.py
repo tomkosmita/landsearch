@@ -2,7 +2,7 @@ import json
 import logging
 import re
 import time
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from curl_cffi import requests
 from bs4 import BeautifulSoup
@@ -27,12 +27,14 @@ PLOT_SEARCH_URL = (
 
 # URL provided by user for detached houses (second, corrected area — the first
 # geometry returned 404). viewType switched map → listing, same as PLOT_SEARCH_URL.
+# Newest first and detached only; the area filter lives in config.py/criteria.py.
 HOUSE_SEARCH_URL = (
     "https://www.otodom.pl/pl/wyniki/sprzedaz/dom/cala-polska"
     "?limit=36"
     "&ownerTypeSingleSelect=ALL"
     "&priceMax=1800000"
-    "&by=DEFAULT&direction=DESC"
+    "&buildingType=%5BDETACHED%5D"
+    "&by=LATEST&direction=DESC"
     "&viewType=listing"
     "&mapBounds=17.145940264782965%2C51.23543964672582%2C16.682532954866534%2C51.01302540949307"
     "&geometry=mafwHyvlfB%7BtA%3Fun%40fQsp%40pf%40un%40~dAooBxaEk_%40~gA_Tj%7DAxBbtC%60R~dAvl%40~gAhv%40~aAf%60BdtAliArl%40nfCto%40hlChQp%5DcHfz%40si%40%7C_AsrB~tAsaInJkfDsr%40ezCot%40gtAcg%40m%5DycAiW%7B%60CgQyW%3F%7C%40bHoJ%3FogAizAzU%60E"
@@ -49,6 +51,11 @@ HEADERS = {
     "Accept-Encoding": "gzip, deflate, br",
     "Connection": "keep-alive",
 }
+
+MAX_PAGES = 5
+
+# Otodom "Liczba pięter" → storeys above ground
+STOREYS = {"ground_floor": 1, "one_floor": 2, "two_floors": 3, "more": 4}
 
 UTILITY_PATTERNS = {
     "water": ["woda", "wodociąg", "wodociag"],
@@ -73,22 +80,26 @@ class OtodomSource(BaseSource):
         # Otodom uses cookies set on homepage
         self._get_html("https://www.otodom.pl/")
 
-        html = self._get_html(self.search_url)
-        if html is None:
-            return []
+        raw_listings: List[dict] = []
+        for page in range(1, MAX_PAGES + 1):
+            html = self._get_html(self.search_url + (f"&page={page}" if page > 1 else ""))
+            if html is None:
+                break
+            raw_listings += self._extract_from_next_data(html)
+            if page >= self._total_pages(html):
+                break
 
-        raw_listings = self._extract_from_next_data(html)
         if not raw_listings:
             logger.warning("No listings extracted from Otodom search page")
             return []
 
-        results: List[Listing] = []
+        results: Dict[str, Listing] = {}
         for raw in raw_listings:
             listing = self._build_listing(raw)
             if listing:
-                results.append(listing)
+                results.setdefault(listing.id, listing)  # promoted ads repeat across pages
 
-        return results
+        return list(results.values())
 
     def _get_html(self, url: str, retries: int = 3) -> Optional[str]:
         delays = [2, 8, 32]
@@ -105,6 +116,11 @@ class OtodomSource(BaseSource):
                 if attempt < retries - 1:
                     time.sleep(delays[attempt])
         return None
+
+    @staticmethod
+    def _total_pages(html: str) -> int:
+        match = re.search(r'"totalPages":(\d+)', html)
+        return int(match.group(1)) if match else 1
 
     def _extract_from_next_data(self, html: str) -> List[dict]:
         """Extract listings from Next.js __NEXT_DATA__ script tag."""
@@ -168,6 +184,7 @@ class OtodomSource(BaseSource):
             if area:
                 area = int(area)
 
+            otodom_match = re.search(r"-(ID\w+)$", slug)
             location = self._extract_location(raw)
             title = raw.get("title", "Dom / działka na sprzedaż")
 
@@ -181,6 +198,7 @@ class OtodomSource(BaseSource):
                 area=area,
                 utilities={},
                 property_type=self.property_type,
+                otodom_id=otodom_match.group(1) if otodom_match else None,
             )
         except Exception as e:
             logger.debug("Failed to build Otodom listing from %s: %s", raw.get("id"), e)
@@ -190,13 +208,19 @@ class OtodomSource(BaseSource):
         loc = raw.get("location", {})
         if not isinstance(loc, dict):
             return ""
-        addr = loc.get("address", {})
+        addr = loc.get("address") or {}
         city = addr.get("city", {}).get("name", "") if isinstance(addr.get("city"), dict) else ""
         street = addr.get("street", {}).get("name", "") if isinstance(addr.get("street"), dict) else ""
+        if not city:
+            # Otodom stopped filling address.city; the most precise named place
+            # is the last entry, e.g. "Brzezina, Miękinia, średzki, dolnośląskie".
+            places = (loc.get("reverseGeocoding") or {}).get("locations") or []
+            if places:
+                city = places[-1].get("fullName", "").removesuffix(", dolnośląskie")
         parts = [p for p in [city, street] if p]
         return ", ".join(parts)
 
-    def fetch_utilities(self, url: str) -> Dict[str, bool]:
+    def fetch_utilities(self, url: str) -> Dict[str, Any]:
         time.sleep(1)
         html = self._get_html(url)
         if html is None:
@@ -214,15 +238,30 @@ class OtodomSource(BaseSource):
                     .get("pageProps", {})
                     .get("ad", {})
                 )
+                target = ad.get("target") or {}
+                details = {
+                    "_description": ad.get("description") or "",
+                    "_storeys": self._storeys(target),
+                }
+                media = target.get("Media_types")
+                if media:
+                    return {k: k in media for k in UTILITY_PATTERNS} | details
                 # Look in characteristics / features / description
                 text = json.dumps(ad, ensure_ascii=False).lower()
-                return self._match_utilities(text)
+                return self._match_utilities(text) | details
             except (json.JSONDecodeError, ValueError, TypeError):
                 pass
 
         # Fallback: plain text search
         page_text = soup.get_text(" ", strip=True).lower()
         return self._match_utilities(page_text)
+
+    @staticmethod
+    def _storeys(target: dict) -> Optional[int]:
+        storeys = STOREYS.get((target.get("Floors_num") or [None])[0])
+        if storeys == 1 and "usable" in (target.get("Garret_type") or []):
+            return 2  # single storey plus a lived-in attic
+        return storeys
 
     def _match_utilities(self, text: str) -> Dict[str, bool]:
         return {

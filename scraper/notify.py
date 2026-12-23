@@ -1,6 +1,6 @@
 import logging
 import time
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from curl_cffi import requests
 
@@ -20,6 +20,17 @@ def _fmt_price(price: Optional[int]) -> str:
 
 def _fmt_area(area: Optional[int]) -> str:
     return f"{area} m²" if area else "brak danych"
+
+
+def _fmt_footprint(listing: Listing) -> str:
+    """Footprint line for houses; empty for other property types."""
+    if getattr(listing, "property_type", "dzialka") != "dom":
+        return ""
+    if not listing.footprint:
+        return "🏠 Podstawa: brak danych, sprawdź w ogłoszeniu\n"
+    if listing.footprint_stated:
+        return f"🏠 Podstawa: {listing.footprint} m² (z opisu)\n"
+    return f"🏠 Podstawa: ok. {listing.footprint} m² (szacunek)\n"
 
 
 def _fmt_utilities(u: dict) -> str:
@@ -107,27 +118,28 @@ def format_message(
         f"<b>{header}</b>\n"
         f"📍 {listing.location}\n"
         f"{details}\n"
+        f"{_fmt_footprint(listing)}"
         f"{_fmt_utilities(listing.utilities)}\n\n"
         f'<a href="{listing.url}">Zobacz ogłoszenie ›</a>'
     )
 
 
-def send_scan_summary(
-    source_counts: Dict[Tuple[str, str], int],
-    sent_count: int,
-    token: str,
-    chat_id: str,
-) -> None:
-    lines = ["🔍 <b>Skan zakończony</b>"]
-    for (source, property_type), count in source_counts.items():
+def format_summary(scans: List[dict]) -> str:
+    """Daily summary of the scans recorded by scraper/summary.py, oldest first."""
+    lines = ["🔍 <b>Podsumowanie dnia</b>"]
+    if not scans:
+        lines.append("⚠️ Od ostatniego podsumowania nie było żadnego skanu")
+        return "\n".join(lines)
+    lines.append(f"Skany: {len(scans)}. Ogłoszenia w ostatnim:")
+    for source, property_type, count in scans[-1]["counts"]:
         label = _SOURCE_LABELS.get(source, source)
         type_label = _TYPE_PLURAL.get(property_type, property_type)
-        lines.append(f"  {label} — {type_label}: {count}")
-    lines.append(f"📬 Nowe/zmienione: {sent_count}")
-    message = "\n".join(lines)
-
-    if not send_message(message, token, chat_id):
-        logger.warning("Scan summary was not delivered")
+        lines.append(f"  {label} — {type_label}: {count or '0 ⚠️ sprawdź źródło'}")
+    lines.append(f"📬 Nowe/zmienione: {sum(s['sent'] for s in scans)}")
+    rejected = sum(s["rejected"] for s in scans)
+    if rejected:
+        lines.append(f"🚫 Nowe poza kryteriami: {rejected}")
+    return "\n".join(lines)
 
 
 def send_telegram(

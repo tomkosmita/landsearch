@@ -1,0 +1,71 @@
+name: Daily Summary
+
+# GitHub starts scheduled runs late, often by hours, so one cron at 18:00 would
+# miss. Instead there are many attempts: the first to start within 90 minutes
+# before 18:00 Warsaw time waits for it, later ones catch up, and scraper/summary.py
+# makes sure only one summary a day is sent.
+on:
+  schedule:
+    - cron: '7,27,47 13-21 * * *'
+      timezone: 'Europe/Warsaw'
+  workflow_dispatch:  # sends a summary right away, on top of the daily one
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-summary
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+
+    steps:
+      - name: Wait for 18:00 Warsaw time
+        id: wait
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          left=$(( $(TZ=Europe/Warsaw date -d '18:00' +%s) - $(date +%s) ))
+          if [ "$left" -gt 5400 ]; then
+            echo "Too early ($left s left)"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$left" -gt 0 ]; then
+            echo "Waiting $left s"
+            sleep "$left"
+          fi
+
+      # After the wait, so that it sees the latest scans.
+      - uses: actions/checkout@v4
+        if: ${{ steps.wait.outputs.skip != 'true' }}
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        if: ${{ steps.wait.outputs.skip != 'true' }}
+        with:
+          python-version: '3.11'
+
+      - name: Send summary
+        if: ${{ steps.wait.outputs.skip != 'true' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          pip install -q -r requirements.txt
+          python -m scraper.summary
+
+      - name: Commit summary state
+        if: ${{ steps.wait.outputs.skip != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f data/summary_state.json ] && git add data/summary_state.json
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: daily summary sent [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1

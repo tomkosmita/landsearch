@@ -2,12 +2,11 @@ import logging
 import os
 import sys
 
-from scraper.notify import send_scan_summary, send_telegram
-from scraper.seen import get_changes, load_seen, make_snapshot, save_seen
-from scraper.sources.bip_wroclaw import BipWroclawSource
-from scraper.sources.licytacje import LicytacjeSource
-from scraper.sources.olx import OlxSource, HOUSE_SEARCH_URL as OLX_HOUSE_URL
-from scraper.sources.otodom import OtodomSource, HOUSE_SEARCH_URL as OTODOM_HOUSE_URL
+from scraper.config import build_sources
+from scraper.criteria import footprint, rejection
+from scraper.notify import format_message, send_telegram
+from scraper.seen import SeenIndex, get_changes, load_seen, make_snapshot, refresh, save_seen
+from scraper.summary import record_scan
 
 logging.basicConfig(
     level=logging.INFO,
@@ -17,45 +16,47 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def _enrich_from_utilities(listing) -> None:
-    """Pull _price/_location/_area inserted by BIP source and apply to listing."""
-    u = listing.utilities
-    if "_price" in u:
-        listing.price = u.pop("_price")
-    if "_location" in u:
-        listing.location = u.pop("_location")
-    if "_area" in u:
-        listing.area = u.pop("_area")
+def enrich(listing, source) -> None:
+    """Fetch the detail page and fill in utilities, corrected fields and footprint."""
+    u = source.fetch_utilities(listing.url)
+    listing.utilities = u
+    # BIP takes these from the detail page; Otodom only the last two.
+    for key, field in (
+        ("_price", "price"), ("_location", "location"), ("_area", "area"),
+        ("_storeys", "storeys"), ("_description", "description"),
+    ):
+        if key in u:
+            setattr(listing, field, u.pop(key))
+    if listing.property_type == "dom":
+        listing.footprint, listing.footprint_stated = footprint(
+            listing.area, listing.storeys, listing.description
+        )
 
 
 def main() -> None:
+    dry_run = os.environ.get("DRY_RUN", "").lower() == "true"
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
-    if not token or not chat_id:
+    if not dry_run and (not token or not chat_id):
         logger.error("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set")
         sys.exit(1)
 
     seen = load_seen()
+    index = SeenIndex(seen)
     logger.info("Loaded %d seen listing IDs", len(seen))
 
-    sources = [
-        OlxSource(),
-        OtodomSource(),
-        OlxSource(search_url=OLX_HOUSE_URL, property_type="dom", default_title="Dom wolnostojący"),
-        OtodomSource(search_url=OTODOM_HOUSE_URL, property_type="dom"),
-        LicytacjeSource(),
-        BipWroclawSource(),
-    ]
     sent_count = 0
+    rejected_count = 0
     source_counts: dict = {}
+    handled = set()  # Otodom IDs already processed in this run
 
-    for source in sources:
+    for source in build_sources():
         logger.info("Fetching from %s", type(source).__name__)
         try:
             listings = source.fetch_listings()
         except Exception as e:
             logger.error("Error fetching from %s: %s", type(source).__name__, e)
-            continue
+            listings = []
 
         logger.info("Fetched %d listings", len(listings))
         prop_type = getattr(source, "property_type", "dzialka")
@@ -63,38 +64,59 @@ def main() -> None:
         source_counts[(source_key, prop_type)] = len(listings)
 
         for listing in listings:
+            if listing.otodom_id:
+                if listing.otodom_id in handled:
+                    continue
+                handled.add(listing.otodom_id)
+
+            key = index.key_for(listing)
+            old = seen.get(key)
+            changes = {}
+            if old is not None:
+                # One Otodom ad can be listed both as a plot and as a house.
+                if old.get("type", "dzialka") != listing.property_type and "type" in old:
+                    continue
+                changes = get_changes(old, make_snapshot(listing))
+                was_rejected = old.get("rejected", False)
+                if not changes and not (
+                    was_rejected
+                    and rejection(listing.property_type, listing.area, old.get("footprint")) is None
+                ):
+                    seen[key] = refresh(old, make_snapshot(listing))
+                    continue
+                if was_rejected:
+                    changes = {}  # never announced, so it goes out as a new listing
+
+            enrich(listing, source)
             snapshot = make_snapshot(listing)
+            reason = rejection(listing.property_type, listing.area, listing.footprint)
+            if reason:
+                rejected_count += old is None
+                logger.info("Rejected %s (%s): %s", key, reason, listing.url)
+                seen[key] = {**snapshot, "rejected": True}
+                continue
 
-            if listing.id not in seen:
-                listing.utilities = source.fetch_utilities(listing.url)
-                _enrich_from_utilities(listing)
-                snapshot = make_snapshot(listing)  # re-make after enrichment to capture real price/area
-                logger.info("Utilities for %s: %s", listing.id, listing.utilities)
-                seen[listing.id] = snapshot
-                sent = send_telegram(listing, token, chat_id)
-                if sent:
-                    sent_count += 1
-                    logger.info("Sent new listing %s: %s", listing.id, listing.title)
-                else:
-                    logger.warning("Failed to send new listing %s", listing.id)
+            if dry_run:
+                logger.info("DRY RUN, would send:\n%s", format_message(listing, changes))
+                sent = True
             else:
-                changes = get_changes(seen[listing.id], snapshot)
-                if changes:
-                    listing.utilities = source.fetch_utilities(listing.url)
-                    _enrich_from_utilities(listing)
-                    logger.info("Utilities for %s: %s", listing.id, listing.utilities)
-                    seen[listing.id] = snapshot
-                    sent = send_telegram(listing, token, chat_id, changes=changes)
-                    if sent:
-                        sent_count += 1
-                        logger.info("Sent modified listing %s (changes: %s)", listing.id, changes)
-                    else:
-                        logger.warning("Failed to send modified listing %s", listing.id)
+                sent = send_telegram(listing, token, chat_id, changes=changes)
+            if sent:
+                sent_count += 1
+                seen[key] = snapshot
+                logger.info("Sent %s %s: %s", "modified" if changes else "new", key, listing.title)
+            else:
+                # Left out of seen, so the next run tries again.
+                logger.warning("Failed to send listing %s", key)
 
+    logger.info(
+        "Done. Sent %d notifications, rejected %d. Total seen: %d", sent_count, rejected_count, len(seen)
+    )
+    if dry_run:
+        logger.info("DRY RUN: state not saved: %s", source_counts)
+        return
     save_seen(seen)
-    logger.info("Done. Sent %d notifications. Total seen: %d", sent_count, len(seen))
-
-    send_scan_summary(source_counts, sent_count, token, chat_id)
+    record_scan(source_counts, sent_count, rejected_count)
 
 
 if __name__ == "__main__":

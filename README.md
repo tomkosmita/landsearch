@@ -1,12 +1,16 @@
-# LandSearch — Działki Wrocław
+# LandSearch — Domy wolnostojące Wrocław
 
-Automatyczny scraper działek budowlanych z OLX.pl i Otodom.pl. Sprawdza co 6 godzin nowe ogłoszenia w okolicach zachodniej części Wrocławia i wysyła powiadomienia na kanał Telegram. Wysyła tylko nowe ogłoszenia lub te ze zmienioną ceną/powierzchnią.
+Automatyczny scraper domów wolnostojących z OLX.pl i Otodom.pl. Sprawdza co 6 godzin nowe ogłoszenia w okolicach zachodniej części Wrocławia i wysyła powiadomienia na kanał Telegram. Wysyła tylko nowe ogłoszenia lub te ze zmienioną ceną/powierzchnią.
 
 ## Filtry
 
-**OLX**: zachodnia strona Wrocławia (`lon < 17.04`), działki budowlane, max 500 000 zł, min 800 m²
+Kryteria zmienia się w `scraper/config.py`: minimalna podstawa domu (70 m²), opcjonalna minimalna powierzchnia całkowita, włączenie działek (`SEARCH_PLOTS`, domyślnie wyłączone).
 
-**Otodom**: obszar geograficzny zachodniego Wrocławia (polygon), `plotType=BUILDING`, max 600 000 zł, limit 36
+**OLX**: wolnostojące, zachodnia strona Wrocławia (`lon < 17.04`), 10 km, bez limitu ceny
+
+**Otodom**: wolnostojące, obszar zachodniego Wrocławia (polygon), max 1 800 000 zł
+
+Podstawa pochodzi z opisu („powierzchnia zabudowy”) albo jest szacowana z powierzchni i liczby kondygnacji. Ogłoszenia bez tych danych też są wysyłane.
 
 ## Konfiguracja (jednorazowo)
 
@@ -31,7 +35,7 @@ Aby pobrać Chat ID kanału:
 
 ### 3. Test manualny
 
-Actions → **Land Plot Scraper** → Run workflow
+Actions → **House Scraper** → Run workflow (z zaznaczonym `dry_run` nic nie wysyła i nie zapisuje)
 
 ## Jak to działa
 
@@ -40,12 +44,13 @@ Actions → **Land Plot Scraper** → Run workflow
 3. Porównuje z `data/seen_ids.json` (przechowuje ID + cena + powierzchnia)
 4. Dla nowych ogłoszeń: pobiera stronę szczegółową, sprawdza media, wysyła na Telegram
 5. Dla zmienionych ogłoszeń (cena / powierzchnia): wysyła alert ze starą i nową wartością
-6. Zapisuje `seen_ids.json` z powrotem do repo (commit `[skip ci]`)
+6. Raz dziennie o 18:00 (czas warszawski) wysyła jedno podsumowanie skanów
+7. Zapisuje `seen_ids.json` z powrotem do repo (commit `[skip ci]`)
 
 ## Dodanie kolejnego źródła
 
 1. Utwórz `scraper/sources/gratka.py` implementujące `BaseSource`
-2. W `scraper/main.py` dodaj `GratkaSource()` do listy `sources`
+2. W `scraper/config.py` dodaj `GratkaSource()` do `build_sources()`
 
 ## Struktura
 

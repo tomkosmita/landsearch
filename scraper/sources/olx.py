@@ -2,7 +2,7 @@ import json
 import logging
 import re
 import time
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from curl_cffi import requests
 from bs4 import BeautifulSoup
@@ -23,11 +23,14 @@ PLOT_SEARCH_URL = (
     "&search%5Bfilter_float_m%3Afrom%5D=800"
 )
 
-# URL provided by user for detached houses — same district, smaller radius (10km).
+# URL provided by user for houses — same district, smaller radius (10km).
+# Newest first and detached only; the area filter lives in config.py/criteria.py.
 HOUSE_SEARCH_URL = (
     "https://www.olx.pl/nieruchomosci/domy/sprzedaz/wroclaw/q-dom/"
     "?search%5Bdistrict_id%5D=393"
     "&search%5Bdist%5D=10"
+    "&search%5Border%5D=created_at%3Adesc"
+    "&search%5Bfilter_enum_builttype%5D%5B0%5D=wolnostojacy"
 )
 
 OLX_HOME = "https://www.olx.pl/"
@@ -46,6 +49,13 @@ HEADERS = {
 
 # Wrocław center — keep only listings west of this longitude
 WROCLAW_CENTER_LON = 17.04
+
+MAX_PAGES = 5
+
+# OLX "Liczba pięter" → storeys above ground
+STOREYS = {"floor_0": 1, "floor_0plus": 2, "floor_1": 2, "floor_2": 3}
+
+_PRERENDERED_STATE = re.compile(r'window\.__PRERENDERED_STATE__\s*=\s*("(?:[^"\\]|\\.)*")')
 
 UTILITY_PATTERNS = {
     "water": ["woda", "wodociąg", "wodociag", "wodna"],
@@ -73,16 +83,21 @@ class OlxSource(BaseSource):
         if html is None:
             return []
 
-        html = self._get_html(self.search_url)
-        if html is None:
-            return []
+        raw_listings: List[dict] = []
+        for page in range(1, MAX_PAGES + 1):
+            html = self._get_html(self.search_url + (f"&page={page}" if page > 1 else ""))
+            if html is None:
+                break
+            ads, total_pages = self._extract_from_state(html)
+            raw_listings += ads or self._extract_listings_from_html(html)
+            if page >= total_pages:
+                break
 
-        raw_listings = self._extract_listings_from_html(html)
         if not raw_listings:
             logger.warning("No listings extracted from OLX search page")
             return []
 
-        results: List[Listing] = []
+        results: Dict[str, Listing] = {}
         for raw in raw_listings:
             listing = self._build_listing(raw)
             if listing is None:
@@ -90,9 +105,9 @@ class OlxSource(BaseSource):
             if not self._is_west_of_wroclaw(raw):
                 logger.debug("Skipping eastern listing: %s", listing.location)
                 continue
-            results.append(listing)
+            results.setdefault(listing.id, listing)  # promoted ads repeat across pages
 
-        return results
+        return list(results.values())
 
     def _get_html(self, url: str, retries: int = 3) -> Optional[str]:
         delays = [2, 8, 32]
@@ -109,6 +124,22 @@ class OlxSource(BaseSource):
                 if attempt < retries - 1:
                     time.sleep(delays[attempt])
         return None
+
+    def _extract_from_state(self, html: str) -> Tuple[List[dict], int]:
+        """Read ads and the page count from the state OLX embeds in the page.
+
+        Unlike the HTML cards it has coordinates, area and storeys.
+        """
+        match = _PRERENDERED_STATE.search(html)
+        if not match:
+            logger.warning("OLX page has no __PRERENDERED_STATE__, falling back to HTML cards")
+            return [], 1
+        try:
+            page = json.loads(json.loads(match.group(1)))["listing"]["listing"]
+            return page["ads"], page.get("totalPages") or 1
+        except (ValueError, KeyError, TypeError) as e:
+            logger.warning("Unexpected OLX page state: %s", e)
+            return [], 1
 
     def _extract_listings_from_html(self, html: str) -> List[dict]:
         # OLX embeds listing data in a <script> tag as JSON
@@ -191,13 +222,17 @@ class OlxSource(BaseSource):
 
     def _build_listing(self, raw: dict) -> Optional[Listing]:
         try:
-            listing_id = str(raw.get("id", ""))
-            if not listing_id:
-                return None
-
-            url = raw.get("url", "") or raw.get("url", "")
+            url = raw.get("externalUrl") or raw.get("url", "")
             if not url.startswith("http"):
                 url = "https://www.olx.pl" + url
+
+            # Same IDs as the HTML cards give, so seen_ids.json stays valid.
+            otodom_match = re.search(r"otodom\.pl/.*-(ID\w+)", url)
+            otodom_id = otodom_match.group(1) if otodom_match else None
+            olx_match = re.search(r"ID(\w+)\.html", url)
+            listing_id = otodom_id or (olx_match.group(1) if olx_match else str(raw.get("id", "")))
+            if not listing_id:
+                return None
 
             price = None
             price_data = raw.get("price", {})
@@ -220,6 +255,9 @@ class OlxSource(BaseSource):
                 area=area,
                 utilities={},
                 property_type=self.property_type,
+                otodom_id=otodom_id,
+                storeys=STOREYS.get(self._param(raw, "floor_select")),
+                description=raw.get("description") or "",
             )
         except Exception as e:
             logger.debug("Failed to build listing from %s: %s", raw.get("id"), e)
@@ -227,6 +265,8 @@ class OlxSource(BaseSource):
 
     def _extract_location(self, raw: dict) -> str:
         loc = raw.get("location", {})
+        if isinstance(loc, dict) and loc.get("cityName"):
+            return ", ".join(p for p in (loc["cityName"], loc.get("districtName")) if p)
         if isinstance(loc, dict):
             city = loc.get("city", {})
             if isinstance(city, dict):
@@ -239,16 +279,18 @@ class OlxSource(BaseSource):
             return ", ".join(parts) or raw.get("location", "")
         return str(loc)
 
-    def _extract_area(self, raw: dict) -> Optional[int]:
+    @staticmethod
+    def _param(raw: dict, key: str) -> Optional[str]:
         for param in raw.get("params", []):
-            if isinstance(param, dict):
-                key = param.get("key", "")
-                if key in ("m", "area", "powierzchnia"):
-                    val = param.get("value", {})
-                    if isinstance(val, dict):
-                        return int(val.get("key", 0)) or None
-                    return int(val) if val else None
+            if param.get("key") == key:
+                return param.get("normalizedValue")
         return None
+
+    def _extract_area(self, raw: dict) -> Optional[int]:
+        # "m" is the floor area for houses and the plot area for plots;
+        # "area" is the plot of a house, so it must not be used here.
+        value = self._param(raw, "m")
+        return int(float(value)) or None if value else None
 
     def _is_west_of_wroclaw(self, raw: dict) -> bool:
         """Return True if listing is west of Wrocław center (or location unknown)."""
