@@ -11654,5 +11654,13 @@
     "type": "dzialka",
     "sewage": "unknown",
     "rejected": true
+  },
+  "68759392": {
+    "price": 1450000,
+    "area": 100,
+    "type": "dom",
+    "footprint": 69,
+    "otodom_id": "ID4Ewss",
+    "rejected": true
   }
 }
