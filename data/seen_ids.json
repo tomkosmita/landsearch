@@ -11662,5 +11662,18 @@
     "footprint": 69,
     "otodom_id": "ID4Ewss",
     "rejected": true
+  },
+  "68759624": {
+    "price": 1795000,
+    "area": 200,
+    "type": "dom",
+    "otodom_id": "ID4Ewvc"
+  },
+  "ID4EwxR": {
+    "price": 3999000,
+    "area": 348,
+    "type": "dom",
+    "footprint": 145,
+    "otodom_id": "ID4EwxR"
   }
 }
