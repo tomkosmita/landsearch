@@ -229,9 +229,11 @@
     "area": null
   },
   "1bgRdf": {
-    "price": 165000,
-    "area": null,
-    "type": "dzialka"
+    "price": 148000,
+    "area": 1100,
+    "type": "dzialka",
+    "sewage": "unknown",
+    "rejected": true
   },
   "1bgQzH": {
     "price": 250000,
@@ -11682,6 +11684,14 @@
     "type": "dom",
     "footprint": 58,
     "otodom_id": "ID4rqN1",
+    "rejected": true
+  },
+  "ID4EwrJ": {
+    "price": 1139000,
+    "area": 78,
+    "type": "dom",
+    "footprint": 49,
+    "otodom_id": "ID4EwrJ",
     "rejected": true
   }
 }
