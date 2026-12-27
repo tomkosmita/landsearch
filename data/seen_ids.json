@@ -9803,8 +9803,9 @@
   },
   "dom-wolnostojacy-super-lokalizacja-ID4E3Fe": {
     "price": 1590000,
-    "area": null,
-    "type": "dom"
+    "area": 192,
+    "type": "dom",
+    "otodom_id": "ID4E3Fe"
   },
   "dom-135-m-z-sauna-ogrodem-i-garazem-wroclaw-ul-opatowicka-ID4E409": {
     "price": 2690000,
