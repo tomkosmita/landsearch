@@ -4173,7 +4173,8 @@
   "68325118": {
     "price": 899000,
     "area": 140,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4CGu2"
   },
   "67356674": {
     "price": 1140000,
@@ -4348,12 +4349,14 @@
   "67358290": {
     "price": 740000,
     "area": 134,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4yCY2"
   },
   "67487907": {
     "price": 720000,
     "area": 133,
-    "type": "dom"
+    "type": "dom",
+    "otodom_id": "ID4zaGD"
   },
   "1bVJib": {
     "price": 2000000,
@@ -10678,9 +10681,10 @@
     "type": "dzialka"
   },
   "68713530": {
-    "price": 350000,
+    "price": 340000,
     "area": 1011,
     "type": "dzialka",
+    "sewage": "yes",
     "otodom_id": "ID4EjvK"
   },
   "9000062384": {
@@ -11135,8 +11139,9 @@
   },
   "parterowy-dom-i-garaz-bez-2-pcc-faktura-vat-i-wysoki-standard-ID4Er5A": {
     "price": 1680000,
-    "area": 118,
+    "area": 119,
     "type": "dom",
+    "footprint": 74,
     "otodom_id": "ID4Er5A"
   },
   "68743390": {
@@ -11674,9 +11679,9 @@
   },
   "ID4EwxR": {
     "price": 3999000,
-    "area": 348,
+    "area": 490,
     "type": "dom",
-    "footprint": 145,
+    "footprint": 204,
     "otodom_id": "ID4EwxR"
   },
   "ID4rqN1": {
@@ -11708,6 +11713,28 @@
     "type": "dzialka",
     "sewage": "unknown",
     "otodom_id": "ID4EvcX",
+    "rejected": true
+  },
+  "68763209": {
+    "price": 1390000,
+    "area": 1065,
+    "type": "dom",
+    "footprint": 444,
+    "otodom_id": "ID4Evs1"
+  },
+  "ID4DAsF": {
+    "price": 3690000,
+    "area": 246,
+    "type": "dom",
+    "footprint": 102,
+    "otodom_id": "ID4DAsF"
+  },
+  "68763205": {
+    "price": 499000,
+    "area": 1000,
+    "type": "dzialka",
+    "sewage": "unknown",
+    "otodom_id": "ID4EvrX",
     "rejected": true
   }
 }
