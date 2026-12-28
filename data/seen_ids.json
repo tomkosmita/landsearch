@@ -11701,5 +11701,13 @@
     "type": "dom",
     "footprint": 122,
     "otodom_id": "ID4EwRd"
+  },
+  "ID4EvcX": {
+    "price": 419000,
+    "area": 1584,
+    "type": "dzialka",
+    "sewage": "unknown",
+    "otodom_id": "ID4EvcX",
+    "rejected": true
   }
 }
