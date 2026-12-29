@@ -11635,6 +11635,8 @@
     "area": 147,
     "type": "dom",
     "footprint": 61,
+    "renovation": "no",
+    "connections": "unknown",
     "otodom_id": "ID4DJwa",
     "rejected": true
   },
@@ -11670,6 +11672,9 @@
     "area": 100,
     "type": "dom",
     "footprint": 69,
+    "footprint_stated": true,
+    "renovation": "no",
+    "connections": "yes",
     "otodom_id": "ID4Ewss",
     "rejected": true
   },
