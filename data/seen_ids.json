@@ -11736,5 +11736,12 @@
     "sewage": "unknown",
     "otodom_id": "ID4EvrX",
     "rejected": true
+  },
+  "ID4BfFU": {
+    "price": 1280000,
+    "area": 268,
+    "type": "dom",
+    "footprint": 112,
+    "otodom_id": "ID4BfFU"
   }
 }
