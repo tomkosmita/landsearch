@@ -11704,6 +11704,9 @@
     "area": 78,
     "type": "dom",
     "footprint": 49,
+    "renovation": "no",
+    "connections": "yes",
+    "sewage": "yes",
     "otodom_id": "ID4EwrJ",
     "rejected": true
   },
