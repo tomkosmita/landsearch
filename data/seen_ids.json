@@ -7154,8 +7154,9 @@
   },
   "ogrod-jak-park-a-w-nim-piekny-eko-dom-dostepny-od-reki-obnizka-ceny-ID4AHQo": {
     "price": 2499000,
-    "area": null,
-    "type": "dom"
+    "area": 248,
+    "type": "dom",
+    "otodom_id": "ID4AHQo"
   },
   "68500007": {
     "price": 950000,
@@ -9817,8 +9818,9 @@
   },
   "energooszczedny-dom-parterowy-pod-lasem-ogrod-1500m2-garaz-2-auta-ID4E0so": {
     "price": 1880000,
-    "area": null,
-    "type": "dom"
+    "area": 165,
+    "type": "dom",
+    "otodom_id": "ID4E0so"
   },
   "1dmGOF": {
     "price": 400000,
@@ -11743,5 +11745,11 @@
     "type": "dom",
     "footprint": 112,
     "otodom_id": "ID4BfFU"
+  },
+  "1dOUNT": {
+    "price": 295000,
+    "area": 1094,
+    "type": "dzialka",
+    "sewage": "yes"
   }
 }
