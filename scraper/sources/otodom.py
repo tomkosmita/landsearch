@@ -247,6 +247,7 @@ class OtodomSource(BaseSource):
                 }
                 media = target.get("Media_types")
                 details["_media"] = media
+                details["_condition"] = (target.get("Construction_status") or [None])[0]
                 if media:
                     return {k: k in media for k in UTILITY_PATTERNS} | details
                 # Look in characteristics / features / description

@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import List, Optional
 
 
 @dataclass
@@ -18,5 +18,9 @@ class Listing:
     description: str = ""
     footprint: Optional[int] = None  # m²
     footprint_stated: bool = False  # True: given in the ad, False: estimated
+    renovation: Optional[str] = None  # houses: "yes" | "no"; None = not checked
+    renovation_quote: str = ""  # the part of the ad that says so
+    connections: Optional[str] = None  # houses: "yes" | "no" | "unknown"; None = not checked
+    unconfirmed: List[str] = field(default_factory=list)  # connections the ad does not mention
     sewage: Optional[str] = None  # plots: "yes" | "no" | "planned" | "unknown"; None = not checked
     sewage_quote: str = ""  # the part of the ad that says so

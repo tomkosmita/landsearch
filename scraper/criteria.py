@@ -1,4 +1,5 @@
-"""Checks that the portals cannot do for us: house footprint and plot sewerage.
+"""Checks that the portals cannot do for us: a house's footprint, condition and
+connections, a plot's sewerage.
 
 Footprint: read it from the ad when stated, otherwise estimate it.
 
@@ -8,13 +9,15 @@ number of storeys. An ad with too little data is let through, not dropped.
 
 import html
 import re
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from scraper import config
 
 # Usable floor area of one storey / footprint (walls, stairs). Three ads that
 # stated both (2026-12) gave 0.69, 0.78 and 0.87.
 USABLE_SHARE = 0.8
+# An estimate only rules a house out if it is too small even at the lowest of them.
+ESTIMATE_MARGIN = USABLE_SHARE / 0.69
 
 _STATED = re.compile(
     r"pow(?:ierzchni[aię]|\.)?\s+(?:całkowita\s+|calkowita\s+)?zabudowy"
@@ -33,6 +36,63 @@ def footprint(area: Optional[int], storeys: Optional[int], description: str) -> 
     if area and storeys:
         return round(area / storeys / USABLE_SHARE), False
     return None, False
+
+
+def _plain(text: str) -> str:
+    """Strip HTML, keeping block boundaries as "|"."""
+    text = re.sub(r"</?(?:p|br|li|ul|ol|div)\b[^>]*>", " | ", text or "", flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
+
+
+# "do remontu", "wymaga generalnego remontu", but not "nie wymaga remontu"
+_RENOVATION = re.compile(
+    r"(?<!nie )\b(?:do|wymaga\w*)\s+(?:\w+\s+){0,2}?(?:remontu|modernizacji|renowacji)\b",
+    re.IGNORECASE,
+)
+
+
+def renovation(text: str, condition: Optional[str] = None) -> Tuple[str, str]:
+    """Is the house to be renovated? Return ("yes" | "no", quote).
+
+    `condition` is Otodom's construction status. The description is read as well,
+    because some sellers tick "ready to use" and then write "wymaga remontu".
+    """
+    text = _plain(text)
+    match = _RENOVATION.search(text)
+    if match:
+        # Up to 40 characters around it, whole words, from the same paragraph.
+        before = re.search(r"(?:^|(?<=\s))[^|]{0,40}$", text[:match.start()]).group()
+        after = re.match(r"[^|]{0,40}(?=\s|$)|", text[match.end():]).group()
+        return "yes", (before + match.group() + after).strip(" ,-–")
+    if condition == "to_renovation":
+        return "yes", "stan „do remontu” zaznaczony w ogłoszeniu"
+    return "no", ""
+
+
+_NOT_CONNECTED = r"(?:w drodze|w ulicy|w granicy|przy granicy|przy działce|do podłączenia|do przyłączenia)"
+_CONNECTIONS = {
+    "water": ("woda", r"(?<!-)\bwod[aęyo]\b|\bwodoci\w+|\bwodn[aąeo]\b"),
+    "electricity": ("prąd", r"\bprąd\w*|\belektryczn\w+|\benergi\w+ elektr\w+"),
+}
+
+
+def connections(text: str, media: Optional[List[str]] = None) -> Tuple[str, List[str]]:
+    """Are water and electricity connected? Return (status, names the ad does not confirm).
+
+    A tick missing from the media field proves nothing, so only an explicit
+    "brak wody" or "woda w drodze" counts as "no".
+    """
+    text = _plain(text)
+    unconfirmed = []
+    for key, (name, words) in _CONNECTIONS.items():
+        if re.search(
+            rf"\b(?:brak|bez)\s+(?:{words})|(?:{words}|\bmedia\b)[^,.;|]{{0,25}}\b{_NOT_CONNECTED}",
+            text, re.IGNORECASE,
+        ):
+            return "no", []
+        if key not in (media or []) and not re.search(words, text, re.IGNORECASE):
+            unconfirmed.append(name)
+    return ("unknown" if unconfirmed else "yes"), unconfirmed
 
 
 _SEWER = re.compile(r"kanaliz\w*(?!\w*\s+deszczow)", re.IGNORECASE)
@@ -54,8 +114,7 @@ def sewage(text: str, media: Optional[List[str]] = None) -> Tuple[str, str]:
     so that it can be judged. The description beats the portal's media field,
     which sellers also tick for a sewer that is only planned.
     """
-    text = re.sub(r"</?(?:p|br|li|ul|ol|div)\b[^>]*>", " | ", text or "", flags=re.IGNORECASE)
-    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
+    text = _plain(text)
 
     confirmed = ""
     for clause in re.split(r"[|•;!*]|\.\s", text):
@@ -85,21 +144,33 @@ _SEWAGE_REASONS = {
 }
 
 
-def rejection(
-    property_type: str,
-    area: Optional[int],
-    footprint_m2: Optional[int],
-    sewage_status: Optional[str] = None,
-) -> Optional[str]:
-    """Why a listing misses the criteria, or None if it should be sent."""
-    if property_type == "dzialka":
+def rejection(item: Dict[str, Any]) -> Optional[str]:
+    """Why a listing misses the criteria, or None if it should be sent.
+
+    Takes a snapshot (seen.make_snapshot), so stored listings can be judged again
+    after the criteria change. A field that was never checked rules nothing out.
+    """
+    area = item.get("area")
+    if item.get("type") == "dzialka":
+        status = item.get("sewage")
         if config.MIN_PLOT_AREA_M2 and area and area < config.MIN_PLOT_AREA_M2:
             return f"działka {area} m² < {config.MIN_PLOT_AREA_M2} m²"
-        if config.REQUIRE_SEWAGE and not (sewage_status == "unknown" and config.SEND_IF_SEWAGE_UNKNOWN):
-            return _SEWAGE_REASONS.get(sewage_status)
+        if config.REQUIRE_SEWAGE and not (status == "unknown" and config.SEND_IF_SEWAGE_UNKNOWN):
+            return _SEWAGE_REASONS.get(status)
         return None
-    if config.MIN_FOOTPRINT_M2 and footprint_m2 and footprint_m2 < config.MIN_FOOTPRINT_M2:
-        return f"podstawa {footprint_m2} m² < {config.MIN_FOOTPRINT_M2} m²"
+
+    size = item.get("footprint")
+    if config.MIN_FOOTPRINT_M2 and size:
+        largest = size if item.get("footprint_stated") else size * ESTIMATE_MARGIN
+        if largest < config.MIN_FOOTPRINT_M2:
+            return f"podstawa {size} m² < {config.MIN_FOOTPRINT_M2} m²"
     if config.MIN_AREA_M2 and area and area < config.MIN_AREA_M2:
         return f"powierzchnia {area} m² < {config.MIN_AREA_M2} m²"
+    if config.REQUIRE_RENOVATION and item.get("renovation") == "no":
+        return "dom nie jest do remontu"
+    if config.REQUIRE_CONNECTIONS:
+        if item.get("connections") == "no":
+            return "woda lub prąd niepodłączone"
+        if item.get("connections") == "unknown" and not config.SEND_IF_CONNECTIONS_UNKNOWN:
+            return "ogłoszenie nie potwierdza wody i prądu"
     return None

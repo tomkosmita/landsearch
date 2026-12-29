@@ -3,7 +3,7 @@ import os
 import sys
 
 from scraper.config import build_sources
-from scraper.criteria import footprint, rejection, sewage
+from scraper.criteria import connections, footprint, rejection, renovation, sewage
 from scraper.notify import format_message, send_telegram
 from scraper.seen import SeenIndex, get_changes, load_seen, make_snapshot, refresh, save_seen
 from scraper.summary import record_scan
@@ -29,14 +29,19 @@ def enrich(listing, source) -> None:
         if value is not None:
             setattr(listing, field, value)
     media = u.pop("_media", None)
+    condition = u.pop("_condition", None)
+    text = f"{listing.title} | {listing.description}"
     if listing.property_type == "dom":
         listing.footprint, listing.footprint_stated = footprint(
             listing.area, listing.storeys, listing.description
         )
+        listing.renovation, listing.renovation_quote = renovation(text, condition)
+        listing.connections, listing.unconfirmed = connections(text, media)
+        if listing.connections != "no":
+            u["water"] = "woda" not in listing.unconfirmed
+            u["electricity"] = "prąd" not in listing.unconfirmed
     elif listing.source in ("olx", "otodom"):
-        listing.sewage, listing.sewage_quote = sewage(
-            f"{listing.title} | {listing.description}", media
-        )
+        listing.sewage, listing.sewage_quote = sewage(text, media)
         u["sewage"] = listing.sewage == "yes"
 
 
@@ -87,9 +92,7 @@ def main() -> None:
                 was_rejected = old.get("rejected", False)
                 if not changes and not (
                     was_rejected
-                    and rejection(
-                        listing.property_type, listing.area, old.get("footprint"), old.get("sewage")
-                    ) is None
+                    and rejection(refresh(old, make_snapshot(listing))) is None
                 ):
                     seen[key] = refresh(old, make_snapshot(listing))
                     continue
@@ -98,7 +101,7 @@ def main() -> None:
 
             enrich(listing, source)
             snapshot = make_snapshot(listing)
-            reason = rejection(listing.property_type, listing.area, listing.footprint, listing.sewage)
+            reason = rejection(snapshot)
             if reason:
                 rejected_count += old is None
                 logger.info("Rejected %s (%s): %s", key, reason, listing.url)

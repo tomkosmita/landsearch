@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 from scraper import config, main
-from scraper.criteria import footprint, rejection
+from scraper.criteria import connections, footprint, rejection, renovation
 from scraper.models import Listing
 from scraper.notify import format_message
 from scraper.seen import SeenIndex, get_changes, refresh
@@ -15,7 +15,8 @@ from scraper.sources.otodom import OtodomSource
 
 def house(**kw):
     base = dict(id="1", title="T", url="http://u", location="Smolec", source="otodom",
-                price=900000, area=150, property_type="dom", storeys=2, otodom_id="ID4abc")
+                price=900000, area=150, property_type="dom", storeys=2, otodom_id="ID4abc",
+                description="Dom do remontu")
     return Listing(**{**base, **kw})
 
 
@@ -30,16 +31,62 @@ class TestFootprint(unittest.TestCase):
 
     def test_unknown_storeys_pass(self):
         self.assertEqual(footprint(150, None, ""), (None, False))
-        self.assertIsNone(rejection("dom", 150, None))
+        self.assertIsNone(rejection({"type": "dom", "area": 150}))
 
     def test_threshold(self):
-        self.assertIsNone(rejection("dom", 112, 70))
-        self.assertIsNotNone(rejection("dom", 110, 69))
+        def check(size, stated):
+            return rejection({"type": "dom", "footprint": size, "footprint_stated": stated})
+        self.assertIsNone(check(70, True))
+        self.assertIsNotNone(check(69, True))
+        self.assertIsNone(check(61, False))  # an estimate can be this far off
+        self.assertIsNotNone(check(60, False))
 
     def test_total_area_threshold_is_switchable(self):
         with mock.patch.multiple(config, MIN_FOOTPRINT_M2=None, MIN_AREA_M2=70):
-            self.assertIsNone(rejection("dom", 80, 50))
-            self.assertIsNotNone(rejection("dom", 69, 90))
+            self.assertIsNone(rejection({"type": "dom", "area": 80, "footprint": 50}))
+            self.assertIsNotNone(rejection({"type": "dom", "area": 69, "footprint": 90}))
+
+
+class TestRenovation(unittest.TestCase):
+    def test_from_description(self):
+        for text in ("Dom wymaga remontu", "Wnętrza wymagają remontu", "do generalnego remontu",
+                     "Dom wymaga remontu i modernizacji"):
+            self.assertEqual(renovation(text, "ready_to_use")[0], "yes", text)
+
+    def test_not_to_be_renovated(self):
+        for text in ("nie wymaga remontu", "po generalnym remoncie", "przeprowadzono gruntowny remont",
+                     "możliwość modernizacji", "do wykończenia", "z możliwością adaptacji"):
+            self.assertEqual(renovation(text, "ready_to_use")[0], "no", text)
+
+    def test_quote_is_whole_words_from_one_paragraph(self):
+        self.assertEqual(renovation("<p>Oferta</p><p>Dom do remontu, z ogrodem</p><p>Tel.</p>")[1],
+                         "Dom do remontu, z ogrodem")
+        self.assertEqual(renovation("x" * 60 + " dom do remontu")[1], "dom do remontu")
+
+    def test_from_the_portal_field(self):
+        self.assertEqual(renovation("Ładny dom", "to_renovation")[0], "yes")
+
+    def test_required(self):
+        self.assertIsNotNone(rejection({"type": "dom", "renovation": "no"}))
+        self.assertIsNone(rejection({"type": "dom", "renovation": "yes"}))
+        self.assertIsNone(rejection({"type": "dom"}))
+
+
+class TestConnections(unittest.TestCase):
+    def test_connected(self):
+        self.assertEqual(connections("", ["water", "electricity"]), ("yes", []))
+        self.assertEqual(connections("Dostępne media: woda i prąd, gaz dostępny w drodze"), ("yes", []))
+        self.assertEqual(connections("woda miejska, instalacja elektryczna, brak gazu"), ("yes", []))
+
+    def test_not_connected(self):
+        for text in ("Media w drodze", "woda i prąd w ulicy", "brak wody", "prąd do podłączenia, woda"):
+            self.assertEqual(connections(text)[0], "no", text)
+
+    def test_not_mentioned_is_sent_with_a_warning(self):
+        self.assertEqual(connections("Dom do remontu", ["electricity"]), ("unknown", ["woda"]))
+        self.assertIsNone(rejection({"type": "dom", "connections": "unknown"}))
+        self.assertIsNotNone(rejection({"type": "dom", "connections": "no"}))
+        self.assertIn("⚠️ Ogłoszenie nie potwierdza: woda.", format_message(house(unconfirmed=["woda"])))
 
 
 class TestSources(unittest.TestCase):

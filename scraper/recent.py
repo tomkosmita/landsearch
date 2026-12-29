@@ -14,6 +14,7 @@ from scraper.criteria import rejection
 from scraper.main import enrich
 from scraper.models import Listing
 from scraper.notify import format_message, send_message
+from scraper.seen import make_snapshot
 
 logging.basicConfig(
     level=logging.INFO,
@@ -39,7 +40,7 @@ def _select(groups: list[list], limit: int) -> list[Listing]:
                 continue
             handled.add(listing.otodom_id)
             enrich(listing, source)
-            if rejection(listing.property_type, listing.area, listing.footprint, listing.sewage):
+            if rejection(make_snapshot(listing)):
                 continue
             result.append(listing)
             if len(result) >= limit:

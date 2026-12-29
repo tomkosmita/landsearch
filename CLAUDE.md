@@ -2,17 +2,19 @@
 
 ## Co robi ten projekt
 
-Scraper domów wolnostojących i działek budowlanych z kanalizacją (OLX + Otodom) w okolicach zachodniej części Wrocławia. Uruchamia się co 6h przez GitHub Actions i wysyła powiadomienia Telegram tylko o nowych lub zmienionych ogłoszeniach (zmiana ceny / powierzchni). Dostępny też ręczny workflow do podglądu ostatnich ogłoszeń bez modyfikowania stanu.
+Scraper domów wolnostojących **do remontu, z podłączoną wodą i prądem** (OLX + Otodom) w okolicach zachodniej części Wrocławia. Uruchamia się co 6h przez GitHub Actions i wysyła powiadomienia Telegram tylko o nowych lub zmienionych ogłoszeniach (zmiana ceny / powierzchni). Dostępny też ręczny workflow do podglądu ostatnich ogłoszeń bez modyfikowania stanu.
 
-Licytacje komornicze i BIP Wrocław są od 2026-12-23 **wyłączone, ale kod został**: `SEARCH_AUCTIONS = True` w `scraper/config.py` (kanalizacji się dla nich nie sprawdza, bo źródła jej nie podają).
+Działki budowlane są od 2026-12-29 wyłączone (`SEARCH_PLOTS = True` przywraca). Licytacje komornicze i BIP Wrocław są od 2026-12-23 **wyłączone, ale kod został**: `SEARCH_AUCTIONS = True` w `scraper/config.py` (kanalizacji się dla nich nie sprawdza, bo źródła jej nie podają).
 
 ## Kryteria (`scraper/config.py`)
 
 - `MIN_FOOTPRINT_M2 = 70` — minimalna **podstawa (rzut) domu**. Tak odczytano „w podstawie minimum 70m2” użytkownika. Jeśli chodziło o powierzchnię całkowitą: `MIN_FOOTPRINT_M2 = None`, `MIN_AREA_M2 = 70`.
-- Portale nie mają pola z podstawą. `criteria.py` bierze „powierzchnię zabudowy” z opisu, a gdy jej nie ma, szacuje: powierzchnia / kondygnacje / 0,8. Brak danych = ogłoszenie przechodzi (z adnotacją w wiadomości).
+- Portale nie mają pola z podstawą. `criteria.py` bierze „powierzchnię zabudowy” z opisu, a gdy jej nie ma, szacuje: powierzchnia / kondygnacje / 0,8. Szacunek ma margines (`ESTIMATE_MARGIN`): odrzuca dopiero od ok. 60 m² w dół. Brak danych = ogłoszenie przechodzi (z adnotacją w wiadomości).
+- **Do remontu** (`REQUIRE_RENOVATION`): stan „do remontu” na Otodom albo „do / wymaga remontu” w opisie (sprzedający często zaznaczają „do zamieszkania”, a w opisie piszą co innego). Samo „odświeżenie” w opisie nie wystarcza.
+- **Media** (`REQUIRE_CONNECTIONS`): woda i prąd. Odrzuca tylko wyraźne „brak” / „w drodze”; brak wzmianki = wysyłka z ostrzeżeniem (`SEND_IF_CONNECTIONS_UNKNOWN`), bo puste pole „Media” niczego nie dowodzi. Gaz i kanalizacja są tylko pokazywane.
 - Zabudowa wolnostojąca jest filtrowana w URL-ach (`builttype=wolnostojacy` na OLX, `buildingType=[DETACHED]` na Otodom).
 - Odrzucone trafiają do `seen_ids.json` z `"rejected": true` i `footprint`; po poluzowaniu progu zostaną wysłane jako nowe.
-- Działki: od 800 m² i **musi być kanalizacja**. `criteria.sewage()` łączy opis z polem „Media” Otodom; opis wygrywa (brak / dopiero planowana / szambo = odrzucone). Kanalizacja w drodze lub w pobliżu liczy się jako „jest”, a cytat z ogłoszenia trafia do wiadomości. Ogłoszenie, które milczy o kanalizacji, jest odrzucane; zmienia to `SEND_IF_SEWAGE_UNKNOWN`.
+- Działki (gdy włączone): od 800 m² i **musi być kanalizacja**. `criteria.sewage()` łączy opis z polem „Media” Otodom; opis wygrywa (brak / dopiero planowana / szambo = odrzucone). Kanalizacja w drodze lub w pobliżu liczy się jako „jest”, a cytat z ogłoszenia trafia do wiadomości. Ogłoszenie, które milczy o kanalizacji, jest odrzucane; zmienia to `SEND_IF_SEWAGE_UNKNOWN`.
 - Limity ceny działek (OLX 500 tys., Otodom 600 tys.) i filtr „tylko prywatne” na OLX są w `PLOT_SEARCH_URL`.
 
 ## Branch roboczy

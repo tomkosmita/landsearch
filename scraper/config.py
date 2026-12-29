@@ -8,13 +8,20 @@ from scraper.sources.otodom import HOUSE_SEARCH_URL as OTODOM_HOUSE_URL
 from scraper.sources.otodom import OtodomSource
 
 SEARCH_HOUSES = True
-SEARCH_PLOTS = True  # building plots on OLX and Otodom
+SEARCH_PLOTS = False  # building plots on OLX and Otodom
 SEARCH_AUCTIONS = False  # plots from bailiff auctions and Wrocław city tenders
 
 # Minimum footprint of the house in m² ("w podstawie"). None turns it off.
 MIN_FOOTPRINT_M2 = 70
 # Minimum total floor area in m², independent of the footprint. None turns it off.
 MIN_AREA_M2 = None
+
+# Only houses to renovate, according to the ad.
+REQUIRE_RENOVATION = True
+# Water and electricity must be connected, not just "in the road".
+REQUIRE_CONNECTIONS = True
+# What to do when the ad does not confirm one of them: True sends it with a warning.
+SEND_IF_CONNECTIONS_UNKNOWN = True
 
 # Minimum plot size in m². The portal URLs also ask for at least 800, so going
 # lower means changing PLOT_SEARCH_URL in both sources too.

@@ -43,17 +43,17 @@ class TestSewage(unittest.TestCase):
 
 class TestPlotCriteria(unittest.TestCase):
     def test_sewage_is_required(self):
-        self.assertIsNone(rejection("dzialka", 900, None, "yes"))
+        self.assertIsNone(rejection({"type": "dzialka", "area": 900, "sewage": "yes"}))
         for status in ("no", "planned", "unknown"):
-            self.assertIsNotNone(rejection("dzialka", 900, None, status))
+            self.assertIsNotNone(rejection({"type": "dzialka", "area": 900, "sewage": status}))
         with mock.patch.object(config, "SEND_IF_SEWAGE_UNKNOWN", True):
-            self.assertIsNone(rejection("dzialka", 900, None, "unknown"))
-            self.assertIsNotNone(rejection("dzialka", 900, None, "no"))
+            self.assertIsNone(rejection({"type": "dzialka", "area": 900, "sewage": "unknown"}))
+            self.assertIsNotNone(rejection({"type": "dzialka", "area": 900, "sewage": "no"}))
 
     def test_unchecked_auctions_pass_and_size_is_enforced(self):
-        self.assertIsNone(rejection("dzialka", 900, None, None))
-        self.assertIsNone(rejection("dzialka", 800, None, "yes"))
-        self.assertIsNotNone(rejection("dzialka", 799, None, "yes"))
+        self.assertIsNone(rejection({"type": "dzialka", "area": 900, "sewage": None}))
+        self.assertIsNone(rejection({"type": "dzialka", "area": 800, "sewage": "yes"}))
+        self.assertIsNotNone(rejection({"type": "dzialka", "area": 799, "sewage": "yes"}))
 
     def test_message_quotes_the_ad(self):
         plot = Listing(id="1", title="T", url="http://u", location="L", source="olx", area=900,

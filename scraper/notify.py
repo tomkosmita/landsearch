@@ -34,6 +34,19 @@ def _fmt_footprint(listing: Listing) -> str:
     return f"🏠 Podstawa: ok. {listing.footprint} m² (szacunek)\n"
 
 
+def _fmt_renovation(listing: Listing) -> str:
+    """What a house ad says about its condition; empty when not to be renovated."""
+    if not listing.renovation_quote:
+        return ""
+    return f"🔨 Remont: {html.escape(listing.renovation_quote)}\n"
+
+
+def _fmt_unconfirmed(listing: Listing) -> str:
+    if not listing.unconfirmed:
+        return ""
+    return f"⚠️ Ogłoszenie nie potwierdza: {', '.join(listing.unconfirmed)}. Sprawdź podłączenie\n"
+
+
 def _fmt_sewage(listing: Listing) -> str:
     """What a plot ad says about sewerage; empty when it was not checked."""
     if not listing.sewage_quote:
@@ -127,7 +140,9 @@ def format_message(
         f"📍 {listing.location}\n"
         f"{details}\n"
         f"{_fmt_footprint(listing)}"
+        f"{_fmt_renovation(listing)}"
         f"{_fmt_utilities(listing.utilities)}\n"
+        f"{_fmt_unconfirmed(listing)}"
         f"{_fmt_sewage(listing)}\n"
         f'<a href="{listing.url}">Zobacz ogłoszenie ›</a>'
     )

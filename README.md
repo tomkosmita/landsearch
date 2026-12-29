@@ -1,12 +1,12 @@
-# LandSearch — Domy wolnostojące i działki Wrocław
+# LandSearch — Domy do remontu Wrocław
 
-Automatyczny scraper domów wolnostojących i działek budowlanych z OLX.pl i Otodom.pl. Sprawdza co 6 godzin nowe ogłoszenia w okolicach zachodniej części Wrocławia i wysyła powiadomienia na kanał Telegram. Wysyła tylko nowe ogłoszenia lub te ze zmienioną ceną/powierzchnią.
+Automatyczny scraper domów wolnostojących do remontu, z podłączoną wodą i prądem, z OLX.pl i Otodom.pl. Sprawdza co 6 godzin nowe ogłoszenia w okolicach zachodniej części Wrocławia i wysyła powiadomienia na kanał Telegram. Wysyła tylko nowe ogłoszenia lub te ze zmienioną ceną/powierzchnią.
 
 ## Filtry
 
-Kryteria zmienia się w `scraper/config.py`: minimalna podstawa domu (70 m²), opcjonalna minimalna powierzchnia całkowita, minimalna działka (800 m²), wymóg kanalizacji, włączenie licytacji i przetargów (`SEARCH_AUCTIONS`, domyślnie wyłączone).
+Kryteria zmienia się w `scraper/config.py`: minimalna podstawa domu (70 m²), wymóg remontu i podłączonych mediów, opcjonalna minimalna powierzchnia całkowita, minimalna działka (800 m²), wymóg kanalizacji, włączenie licytacji i przetargów (`SEARCH_AUCTIONS`, domyślnie wyłączone).
 
-**Działki**: budowlane od 800 m², z kanalizacją według ogłoszenia; OLX do 500 000 zł od osób prywatnych, Otodom do 600 000 zł
+**Działki** (`SEARCH_PLOTS`, domyślnie wyłączone): budowlane od 800 m², z kanalizacją według ogłoszenia; OLX do 500 000 zł od osób prywatnych, Otodom do 600 000 zł
 
 **OLX**: wolnostojące, zachodnia strona Wrocławia (`lon < 17.04`), 10 km, bez limitu ceny
 
