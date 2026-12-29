@@ -2,7 +2,7 @@
 
 ## Co robi ten projekt
 
-Scraper domów wolnostojących **do remontu, z podłączoną wodą, prądem i kanalizacją, do 1,5 mln zł** (OLX + Otodom) w okolicach zachodniej części Wrocławia. Uruchamia się co 6h przez GitHub Actions i wysyła powiadomienia Telegram tylko o nowych lub zmienionych ogłoszeniach (zmiana ceny / powierzchni). Dostępny też ręczny workflow do podglądu ostatnich ogłoszeń bez modyfikowania stanu.
+Scraper domów wolnostojących **do remontu, z podłączoną wodą, prądem i kanalizacją, do 1,5 mln zł** (OLX + Otodom) w zachodnim i północnym Wrocławiu (obszar z map kodów pocztowych od użytkownika). Uruchamia się co 6h przez GitHub Actions i wysyła powiadomienia Telegram tylko o nowych lub zmienionych ogłoszeniach (zmiana ceny / powierzchni). Dostępny też ręczny workflow do podglądu ostatnich ogłoszeń bez modyfikowania stanu.
 
 Działki budowlane są od 2026-12-29 wyłączone (`SEARCH_PLOTS = True` przywraca). Licytacje komornicze i BIP Wrocław są od 2026-12-23 **wyłączone, ale kod został**: `SEARCH_AUCTIONS = True` w `scraper/config.py` (kanalizacji się dla nich nie sprawdza, bo źródła jej nie podają).
 
@@ -11,6 +11,7 @@ Działki budowlane są od 2026-12-29 wyłączone (`SEARCH_PLOTS = True` przywrac
 - `MIN_FOOTPRINT_M2 = 50` — minimalna **podstawa (rzut) domu**. Użytkownik podał najpierw 70 m², 2026-12-29 zgodził się obniżyć próg; samo 50 to nasze założenie.
 - `MAX_HOUSE_PRICE = 1_500_000` — pułap z ogłoszenia, na obu portalach („maksymalny pułap kwoty do wydania”).
 - Portale nie mają pola z podstawą. `criteria.py` bierze „powierzchnię zabudowy” z opisu, a gdy jej nie ma, szacuje: powierzchnia / kondygnacje / 0,8. Szacunek ma margines (`ESTIMATE_MARGIN`): odrzuca dopiero przy ok. 14% poniżej progu. Brak danych = ogłoszenie przechodzi (z adnotacją w wiadomości).
+- **Obszar domów** (`scraper/area.py`, `LIMIT_TO_AREA`): obrys dwóch map kodów pocztowych od użytkownika (2026-12-29, „na razie”), tylko Wrocław oraz Psary, Szymanów, Krzyżanowice (kod 51-180). Ogłoszenia nie podają kodów, więc decydują współrzędne. Sama dzielnica bez osiedla = wysyłka z ostrzeżeniem. Ten sam obrys trafia do `geometry` w URL-u Otodom.
 - **Do remontu** (`REQUIRE_RENOVATION`): stan „do remontu” na Otodom albo „do / wymaga remontu” w opisie (sprzedający często zaznaczają „do zamieszkania”, a w opisie piszą co innego). Samo „odświeżenie” w opisie nie wystarcza.
 - **Media** (`REQUIRE_CONNECTIONS`): woda, prąd i kanalizacja. Szambo to nie kanalizacja. Odrzuca tylko wyraźne „brak” / „w drodze” / szambo; brak wzmianki = wysyłka z ostrzeżeniem (`SEND_IF_CONNECTIONS_UNKNOWN`), bo puste pole „Media” niczego nie dowodzi. Gaz jest tylko pokazywany.
 - Zabudowa wolnostojąca jest filtrowana w URL-ach (`builttype=wolnostojacy` na OLX, `buildingType=[DETACHED]` na Otodom).
@@ -47,8 +48,8 @@ i `summary.py`), argumenty domyślne `path=`/`fields=` w `seen.py`
 
 | Źródło | Klasa | Filtr geograficzny |
 |---|---|---|
-| OLX | `OlxSource` | `lon < 17.04` (zachodnia strona Wrocławia) |
-| Otodom | `OtodomSource` | bounding box + geometry polygon w URL |
+| OLX | `OlxSource` | domy: `area.py`; działki: `lon < 17.04` |
+| Otodom | `OtodomSource` | geometry polygon w URL (domy: z `area.py`) |
 | Licytacje komornicze | `LicytacjeSource` | słowa kluczowe lokalizacji (Wrocław, Kobierzyce, Długołęka…) |
 | BIP Wrocław (przetargi gminne) | `BipWroclawSource` | zawsze Wrocław; filtr po słowach kluczowych tytułu (działka, grunt, dz. nr) |
 
@@ -56,7 +57,7 @@ i `summary.py`), argumenty domyślne `path=`/`fields=` w `seen.py`
 
 - `Listing.property_type` (`"dzialka"` domyślnie | `"dom"`) rozróżnia typ nieruchomości niezależnie od `source`.
 - `OlxSource` i `OtodomSource` są **sparametryzowane** (`search_url`, `property_type`, `default_title` — tylko OLX) zamiast mieć osobne klasy dla domów. Instancje tworzy `config.build_sources()`: domy z `HOUSE_SEARCH_URL` + `property_type="dom"`, działki z domyślnym `PLOT_SEARCH_URL`. Otodom musi być przed OLX (patrz duplikaty niżej).
-- `HOUSE_SEARCH_URL` w obu modułach to URL-e dostarczone ręcznie przez użytkownika (nie zgadywane) — mają **inny obszar geograficzny/promień** niż `PLOT_SEARCH_URL` (świadomy wybór użytkownika, nie kopia 1:1). Przy zmianie tych URL-i zachować `viewType=listing` (Otodom) i istniejące parametry lokalizacji.
+- `HOUSE_SEARCH_URL` na OLX pochodzi od użytkownika; na Otodom obszar jest od 2026-12-29 generowany z `area.py`. Oba mają **inny obszar** niż `PLOT_SEARCH_URL` (świadomy wybór użytkownika). Przy zmianie tych URL-i zachować `viewType=listing` (Otodom) i istniejące parametry lokalizacji.
 - Licytacje i BIP Wrocław **nie** obsługują domów — strukturalnie ograniczone do gruntów (filtr `Notice/Filter/28` = grunty; słowa kluczowe tytułu BIP).
 - `source_counts` w `main.py`/`record_scan` jest kluczowany krotką `(source, property_type)`, nie samym `source` — inaczej druga instancja OLX/Otodom (domy) nadpisałaby liczniki działek pod tym samym kluczem.
 - `seen.py` `make_snapshot()` zapisuje `"type"` w snapshocie; stare wpisy bez tego pola traktowane jako `"dzialka"` (fallback `.get("type", "dzialka")`).
@@ -96,6 +97,7 @@ i `summary.py`), argumenty domyślne `path=`/`fields=` w `seen.py`
 scraper/
   main.py          # Orkiestrator: fetch → diff → notify → save
   config.py        # KRYTERIA: domy/działki, minimalna podstawa; build_sources()
+  area.py          # Obszar domów z map kodów pocztowych; place()
   criteria.py      # Podstawa domu: z opisu albo szacunek; rejection()
   seen.py          # load/save/snapshot/get_changes/SeenIndex — persystencja seen_ids.json
   notify.py        # format_message, send_telegram (retry 429), format_summary

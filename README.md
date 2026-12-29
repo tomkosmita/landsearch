@@ -8,9 +8,11 @@ Kryteria zmienia się w `scraper/config.py`: minimalna podstawa domu (50 m²), m
 
 **Działki** (`SEARCH_PLOTS`, domyślnie wyłączone): budowlane od 800 m², z kanalizacją według ogłoszenia; OLX do 500 000 zł od osób prywatnych, Otodom do 600 000 zł
 
-**OLX**: wolnostojące, zachodnia strona Wrocławia (`lon < 17.04`), 10 km
+**Obszar domów**: zachodni i północny Wrocław według map kodów pocztowych, plus Psary, Szymanów i Krzyżanowice (`scraper/area.py`)
 
-**Otodom**: wolnostojące, obszar zachodniego Wrocławia (polygon)
+**OLX**: wolnostojące
+
+**Otodom**: wolnostojące
 
 Podstawa pochodzi z opisu („powierzchnia zabudowy”) albo jest szacowana z powierzchni i liczby kondygnacji. Ogłoszenia bez tych danych też są wysyłane.
 

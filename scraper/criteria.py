@@ -171,6 +171,8 @@ def rejection(item: Dict[str, Any]) -> Optional[str]:
             return _SEWAGE_REASONS.get(status)
         return None
 
+    if config.LIMIT_TO_AREA and item.get("place") == "out":
+        return "poza obszarem z map"
     price = item.get("price")
     if config.MAX_HOUSE_PRICE and price and price > config.MAX_HOUSE_PRICE:
         return f"cena {price} zł > {config.MAX_HOUSE_PRICE} zł"

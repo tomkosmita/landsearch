@@ -16,6 +16,9 @@ MIN_FOOTPRINT_M2 = 50
 # Minimum total floor area in m², independent of the footprint. None turns it off.
 MIN_AREA_M2 = None
 
+# Only houses in the area of the postal-code maps, see scraper/area.py.
+LIMIT_TO_AREA = True
+
 # Highest asking price of a house in PLN. Otodom's HOUSE_SEARCH_URL caps at
 # 1.8 million, so going above that means changing the URL too.
 MAX_HOUSE_PRICE = 1_500_000

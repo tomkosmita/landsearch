@@ -24,6 +24,7 @@ def enrich(listing, source) -> None:
     for key, field in (
         ("_price", "price"), ("_location", "location"), ("_area", "area"),
         ("_storeys", "storeys"), ("_description", "description"),
+        ("_place", "place"),
     ):
         value = u.pop(key, None)
         if value is not None:

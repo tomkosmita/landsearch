@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from curl_cffi import requests
 from bs4 import BeautifulSoup
 
+from scraper.area import place
 from scraper.models import Listing
 from scraper.sources.base import BaseSource
 from scraper.sources.otodom import OtodomSource
@@ -103,7 +104,8 @@ class OlxSource(BaseSource):
             listing = self._build_listing(raw)
             if listing is None:
                 continue
-            if not self._is_west_of_wroclaw(raw):
+            # Houses are checked against the area in scraper/area.py instead.
+            if self.property_type != "dom" and not self._is_west_of_wroclaw(raw):
                 logger.debug("Skipping eastern listing: %s", listing.location)
                 continue
             results.setdefault(listing.id, listing)  # promoted ads repeat across pages
@@ -257,6 +259,7 @@ class OlxSource(BaseSource):
                 utilities={},
                 property_type=self.property_type,
                 otodom_id=otodom_id,
+                place=self._place(raw, location),
                 storeys=STOREYS.get(self._param(raw, "floor_select")),
                 description=raw.get("description") or "",
             )
@@ -279,6 +282,13 @@ class OlxSource(BaseSource):
             parts = [p for p in [city_name, district_name] if p]
             return ", ".join(parts) or raw.get("location", "")
         return str(loc)
+
+    @staticmethod
+    def _place(raw: dict, location: str) -> str:
+        point = raw.get("map") or {}
+        # Radius 7 marks the centre of a district; without a district it is the city's.
+        exact = (point.get("radius") or 0) < 5 and location != "Wrocław"
+        return place(location, point.get("lat"), point.get("lon"), exact)
 
     @staticmethod
     def _param(raw: dict, key: str) -> Optional[str]:

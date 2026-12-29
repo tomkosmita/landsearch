@@ -41,6 +41,12 @@ def _fmt_renovation(listing: Listing) -> str:
     return f"🔨 Remont: {html.escape(listing.renovation_quote)}\n"
 
 
+def _fmt_place(listing: Listing) -> str:
+    if listing.place != "unclear":
+        return ""
+    return "⚠️ Ogłoszenie nie podaje osiedla. Sprawdź, czy to szukany obszar\n"
+
+
 def _fmt_unconfirmed(listing: Listing) -> str:
     if not listing.unconfirmed:
         return ""
@@ -138,6 +144,7 @@ def format_message(
     return (
         f"<b>{header}</b>\n"
         f"📍 {listing.location}\n"
+        f"{_fmt_place(listing)}"
         f"{details}\n"
         f"{_fmt_footprint(listing)}"
         f"{_fmt_renovation(listing)}"

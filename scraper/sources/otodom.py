@@ -2,11 +2,12 @@ import json
 import logging
 import re
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from curl_cffi import requests
 from bs4 import BeautifulSoup
 
+from scraper.area import otodom_params, place
 from scraper.models import Listing
 from scraper.sources.base import BaseSource
 
@@ -26,9 +27,9 @@ PLOT_SEARCH_URL = (
     "&geometry=e_cwHg%7CifBg%5EoMkj%40_k%40sjDsgG%7DWcQgm%40_Om%5ClDoq%40lWcVxX_Qd%5Cy%5EfkBkZrdEp_%40rtHziBr%7EG%7Cb%40tr%40faAjm%40jfAhFfzAoWj%7DEenBlu%40is%40%7CcDihGrGgd%40qEimAoc%40wiBeSaYqr%40_QamCpEacB_V"
 )
 
-# URL provided by user for detached houses (second, corrected area — the first
-# geometry returned 404). viewType switched map → listing, same as PLOT_SEARCH_URL.
-# Newest first and detached only; the area filter lives in config.py/criteria.py.
+# Houses: the area comes from scraper/area.py (postal-code maps from the user,
+# 2026-12-29; the user's earlier, more western polygon is in git history).
+# Newest first and detached only; other criteria live in config.py/criteria.py.
 HOUSE_SEARCH_URL = (
     "https://www.otodom.pl/pl/wyniki/sprzedaz/dom/cala-polska"
     "?limit=36"
@@ -37,9 +38,7 @@ HOUSE_SEARCH_URL = (
     "&buildingType=%5BDETACHED%5D"
     "&by=LATEST&direction=DESC"
     "&viewType=listing"
-    "&mapBounds=17.145940264782965%2C51.23543964672582%2C16.682532954866534%2C51.01302540949307"
-    "&geometry=mafwHyvlfB%7BtA%3Fun%40fQsp%40pf%40un%40~dAooBxaEk_%40~gA_Tj%7DAxBbtC%60R~dAvl%40~gAhv%40~aAf%60BdtAliArl%40nfCto%40hlChQp%5DcHfz%40si%40%7C_AsrB~tAsaInJkfDsr%40ezCot%40gtAcg%40m%5DycAiW%7B%60CgQyW%3F%7C%40bHoJ%3FogAizAzU%60E"
-)
+) + otodom_params()
 
 HEADERS = {
     "User-Agent": (
@@ -247,6 +246,7 @@ class OtodomSource(BaseSource):
                 }
                 media = target.get("Media_types")
                 details["_media"] = media
+                details["_place"], details["_location"] = self._place(ad)
                 details["_condition"] = (target.get("Construction_status") or [None])[0]
                 if media:
                     return {k: k in media for k in UTILITY_PATTERNS} | details
@@ -259,6 +259,20 @@ class OtodomSource(BaseSource):
         # Fallback: plain text search
         page_text = soup.get_text(" ", strip=True).lower()
         return self._match_utilities(page_text)
+
+    def _place(self, ad: dict) -> Tuple[Optional[str], Optional[str]]:
+        """Position against the search area and the location text, None if not given."""
+        loc = ad.get("location") or {}
+        location = self._extract_location(ad) or None
+        if not location:
+            return None, None
+        levels = {x.get("locationLevel") for x in (loc.get("reverseGeocoding") or {}).get("locations") or []}
+        coords = loc.get("coordinates") or {}
+        named = "Wrocław" not in location or "residential" in levels
+        street = bool((loc.get("address") or {}).get("street"))
+        return place(
+            location, coords.get("latitude"), coords.get("longitude"), exact=named or street
+        ), location
 
     @staticmethod
     def _storeys(target: dict) -> Optional[int]:

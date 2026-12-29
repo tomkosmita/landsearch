@@ -14,6 +14,7 @@ class Listing:
     utilities: dict = field(default_factory=dict)
     property_type: str = "dzialka"  # "dzialka" | "dom"
     otodom_id: Optional[str] = None  # "ID4abc" — same ad on Otodom and cross-posted to OLX
+    place: Optional[str] = None  # houses: "in" | "out" | "unclear" against scraper/area.py
     storeys: Optional[int] = None
     description: str = ""
     footprint: Optional[int] = None  # m²
