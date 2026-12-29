@@ -3,7 +3,7 @@ import os
 import sys
 
 from scraper.config import build_sources
-from scraper.criteria import connections, footprint, rejection, renovation, sewage
+from scraper.criteria import connections, footprint, house_sewage, rejection, renovation, sewage
 from scraper.notify import format_message, send_telegram
 from scraper.seen import SeenIndex, get_changes, load_seen, make_snapshot, refresh, save_seen
 from scraper.summary import record_scan
@@ -37,6 +37,10 @@ def enrich(listing, source) -> None:
         )
         listing.renovation, listing.renovation_quote = renovation(text, condition)
         listing.connections, listing.unconfirmed = connections(text, media)
+        listing.sewage, listing.sewage_quote = house_sewage(text, media)
+        u["sewage"] = listing.sewage == "yes"
+        if listing.sewage == "unknown":
+            listing.unconfirmed.append("kanalizacja")
         if listing.connections != "no":
             u["water"] = "woda" not in listing.unconfirmed
             u["electricity"] = "prąd" not in listing.unconfirmed
@@ -99,9 +103,12 @@ def main() -> None:
                 if was_rejected:
                     changes = {}  # never announced, so it goes out as a new listing
 
-            enrich(listing, source)
+            # Price is already known here; skip the detail page if it rules the listing out.
+            reason = rejection(make_snapshot(listing))
+            if not reason:
+                enrich(listing, source)
+                reason = rejection(make_snapshot(listing))
             snapshot = make_snapshot(listing)
-            reason = rejection(snapshot)
             if reason:
                 rejected_count += old is None
                 logger.info("Rejected %s (%s): %s", key, reason, listing.url)

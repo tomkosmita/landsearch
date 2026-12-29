@@ -12,13 +12,18 @@ SEARCH_PLOTS = False  # building plots on OLX and Otodom
 SEARCH_AUCTIONS = False  # plots from bailiff auctions and Wrocław city tenders
 
 # Minimum footprint of the house in m² ("w podstawie"). None turns it off.
-MIN_FOOTPRINT_M2 = 70
+MIN_FOOTPRINT_M2 = 50
 # Minimum total floor area in m², independent of the footprint. None turns it off.
 MIN_AREA_M2 = None
 
+# Highest asking price of a house in PLN. Otodom's HOUSE_SEARCH_URL caps at
+# 1.8 million, so going above that means changing the URL too.
+MAX_HOUSE_PRICE = 1_500_000
+
 # Only houses to renovate, according to the ad.
 REQUIRE_RENOVATION = True
-# Water and electricity must be connected, not just "in the road".
+# Water, electricity and mains sewerage must be connected, not just "in the road".
+# A septic tank does not count as sewerage.
 REQUIRE_CONNECTIONS = True
 # What to do when the ad does not confirm one of them: True sends it with a warning.
 SEND_IF_CONNECTIONS_UNKNOWN = True

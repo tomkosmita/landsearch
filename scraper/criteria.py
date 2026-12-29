@@ -137,8 +137,20 @@ def sewage(text: str, media: Optional[List[str]] = None) -> Tuple[str, str]:
     return ("yes", confirmed) if confirmed else ("unknown", "")
 
 
+def house_sewage(text: str, media: Optional[List[str]] = None) -> Tuple[str, str]:
+    """Like sewage(), but the house itself must be connected, not just near a sewer."""
+    status, quote = sewage(text, media)
+    if status == "yes" and "sewage" not in (media or []):
+        if re.search(rf"{_NOT_CONNECTED}|możliwość|w pobliżu|w odległości|\bok\.? \d", quote, re.IGNORECASE):
+            return "nearby", quote
+        if re.search(r"instalac\w+ (?:\w+[, i]+){0,3}kanaliz", quote, re.IGNORECASE):
+            return "unknown", ""  # pipes inside the house say nothing about the sewer
+    return status, quote
+
+
 _SEWAGE_REASONS = {
-    "no": "brak kanalizacji",
+    "nearby": "kanalizacja niepodłączona",
+    "no": "szambo lub brak kanalizacji",
     "planned": "kanalizacja dopiero planowana",
     "unknown": "ogłoszenie nie mówi o kanalizacji",
 }
@@ -159,6 +171,9 @@ def rejection(item: Dict[str, Any]) -> Optional[str]:
             return _SEWAGE_REASONS.get(status)
         return None
 
+    price = item.get("price")
+    if config.MAX_HOUSE_PRICE and price and price > config.MAX_HOUSE_PRICE:
+        return f"cena {price} zł > {config.MAX_HOUSE_PRICE} zł"
     size = item.get("footprint")
     if config.MIN_FOOTPRINT_M2 and size:
         largest = size if item.get("footprint_stated") else size * ESTIMATE_MARGIN
@@ -171,6 +186,9 @@ def rejection(item: Dict[str, Any]) -> Optional[str]:
     if config.REQUIRE_CONNECTIONS:
         if item.get("connections") == "no":
             return "woda lub prąd niepodłączone"
-        if item.get("connections") == "unknown" and not config.SEND_IF_CONNECTIONS_UNKNOWN:
-            return "ogłoszenie nie potwierdza wody i prądu"
+        status = item.get("sewage")
+        if status not in (None, "yes", "unknown"):
+            return _SEWAGE_REASONS[status]
+        if "unknown" in (item.get("connections"), status) and not config.SEND_IF_CONNECTIONS_UNKNOWN:
+            return "ogłoszenie nie potwierdza mediów"
     return None

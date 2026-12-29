@@ -22,5 +22,5 @@ class Listing:
     renovation_quote: str = ""  # the part of the ad that says so
     connections: Optional[str] = None  # houses: "yes" | "no" | "unknown"; None = not checked
     unconfirmed: List[str] = field(default_factory=list)  # connections the ad does not mention
-    sewage: Optional[str] = None  # plots: "yes" | "no" | "planned" | "unknown"; None = not checked
+    sewage: Optional[str] = None  # "yes" | "no" | "planned" | "nearby" (houses) | "unknown"; None = not checked
     sewage_quote: str = ""  # the part of the ad that says so

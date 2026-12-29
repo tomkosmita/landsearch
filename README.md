@@ -1,16 +1,16 @@
 # LandSearch — Domy do remontu Wrocław
 
-Automatyczny scraper domów wolnostojących do remontu, z podłączoną wodą i prądem, z OLX.pl i Otodom.pl. Sprawdza co 6 godzin nowe ogłoszenia w okolicach zachodniej części Wrocławia i wysyła powiadomienia na kanał Telegram. Wysyła tylko nowe ogłoszenia lub te ze zmienioną ceną/powierzchnią.
+Automatyczny scraper domów wolnostojących do remontu, z podłączoną wodą, prądem i kanalizacją, do 1,5 mln zł, z OLX.pl i Otodom.pl. Sprawdza co 6 godzin nowe ogłoszenia w okolicach zachodniej części Wrocławia i wysyła powiadomienia na kanał Telegram. Wysyła tylko nowe ogłoszenia lub te ze zmienioną ceną/powierzchnią.
 
 ## Filtry
 
-Kryteria zmienia się w `scraper/config.py`: minimalna podstawa domu (70 m²), wymóg remontu i podłączonych mediów, opcjonalna minimalna powierzchnia całkowita, minimalna działka (800 m²), wymóg kanalizacji, włączenie licytacji i przetargów (`SEARCH_AUCTIONS`, domyślnie wyłączone).
+Kryteria zmienia się w `scraper/config.py`: minimalna podstawa domu (50 m²), maksymalna cena (1,5 mln zł), wymóg remontu i podłączonych mediów, opcjonalna minimalna powierzchnia całkowita, minimalna działka (800 m²), wymóg kanalizacji, włączenie licytacji i przetargów (`SEARCH_AUCTIONS`, domyślnie wyłączone).
 
 **Działki** (`SEARCH_PLOTS`, domyślnie wyłączone): budowlane od 800 m², z kanalizacją według ogłoszenia; OLX do 500 000 zł od osób prywatnych, Otodom do 600 000 zł
 
-**OLX**: wolnostojące, zachodnia strona Wrocławia (`lon < 17.04`), 10 km, bez limitu ceny
+**OLX**: wolnostojące, zachodnia strona Wrocławia (`lon < 17.04`), 10 km
 
-**Otodom**: wolnostojące, obszar zachodniego Wrocławia (polygon), max 1 800 000 zł
+**Otodom**: wolnostojące, obszar zachodniego Wrocławia (polygon)
 
 Podstawa pochodzi z opisu („powierzchnia zabudowy”) albo jest szacowana z powierzchni i liczby kondygnacji. Ogłoszenia bez tych danych też są wysyłane.
 

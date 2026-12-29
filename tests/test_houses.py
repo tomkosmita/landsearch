@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 from scraper import config, main
-from scraper.criteria import connections, footprint, rejection, renovation
+from scraper.criteria import connections, footprint, house_sewage, rejection, renovation
 from scraper.models import Listing
 from scraper.notify import format_message
 from scraper.seen import SeenIndex, get_changes, refresh
@@ -36,10 +36,17 @@ class TestFootprint(unittest.TestCase):
     def test_threshold(self):
         def check(size, stated):
             return rejection({"type": "dom", "footprint": size, "footprint_stated": stated})
-        self.assertIsNone(check(70, True))
-        self.assertIsNotNone(check(69, True))
-        self.assertIsNone(check(61, False))  # an estimate can be this far off
-        self.assertIsNotNone(check(60, False))
+        with mock.patch.object(config, "MIN_FOOTPRINT_M2", 70):
+            self.assertIsNone(check(70, True))
+            self.assertIsNotNone(check(69, True))
+            self.assertIsNone(check(61, False))  # an estimate can be this far off
+            self.assertIsNotNone(check(60, False))
+
+    def test_price_limit(self):
+        self.assertIsNone(rejection({"type": "dom", "price": 1_500_000}))
+        self.assertIsNotNone(rejection({"type": "dom", "price": 1_500_001}))
+        self.assertIsNone(rejection({"type": "dom", "price": None}))
+        self.assertIsNone(rejection({"type": "dzialka", "price": 2_000_000}))
 
     def test_total_area_threshold_is_switchable(self):
         with mock.patch.multiple(config, MIN_FOOTPRINT_M2=None, MIN_AREA_M2=70):
@@ -87,6 +94,29 @@ class TestConnections(unittest.TestCase):
         self.assertIsNone(rejection({"type": "dom", "connections": "unknown"}))
         self.assertIsNotNone(rejection({"type": "dom", "connections": "no"}))
         self.assertIn("⚠️ Ogłoszenie nie potwierdza: woda.", format_message(house(unconfirmed=["woda"])))
+
+
+class TestHouseSewage(unittest.TestCase):
+    def check(self, expected, text, media=None):
+        status = house_sewage(text, media)[0]
+        self.assertEqual(status, expected, text)
+        self.assertEqual(rejection({"type": "dom", "sewage": status}) is None,
+                         expected in ("yes", "unknown"), text)
+
+    def test_connected(self):
+        self.check("yes", "Kanalizacja miejska, woda")
+        self.check("yes", "", ["sewage"])
+
+    def test_not_connected(self):
+        self.check("no", "woda, prąd ,siła , szambo -możliwość podłączenia do kanalizacji")
+        self.check("no", "", ["water", "cesspool"])
+        self.check("nearby", "kanalizacja w drodze")
+        self.check("nearby", "możliwość podłączenia do kanalizacji")
+        self.check("planned", "planowana kanalizacja", ["sewage"])
+
+    def test_silent(self):
+        self.check("unknown", "Dom do remontu")
+        self.check("unknown", "nowa instalacja kanalizacyjna")
 
 
 class TestSources(unittest.TestCase):
@@ -155,10 +185,10 @@ class TestScan(unittest.TestCase):
 
     def test_new_sent_once_and_small_rejected(self):
         seen = {}
-        send = self.scan([house(), house(id="ID4abc", source="olx"), house(id="2", otodom_id="ID4z", area=80)], seen)
+        send = self.scan([house(), house(id="ID4abc", source="olx"), house(id="2", otodom_id="ID4z", area=60)], seen)
         self.assertEqual(send.call_count, 1)
         self.assertTrue(seen["2"]["rejected"])
-        self.assertEqual(self.scan([house(), house(id="2", otodom_id="ID4z", area=80)], seen).call_count, 0)
+        self.assertEqual(self.scan([house(), house(id="2", otodom_id="ID4z", area=60)], seen).call_count, 0)
 
     def test_failed_send_is_retried(self):
         seen = {}
@@ -167,14 +197,14 @@ class TestScan(unittest.TestCase):
 
     def test_rejected_listing_goes_out_as_new_once_it_fits(self):
         seen = {}
-        self.scan([house(area=80)], seen)
+        self.scan([house(area=60)], seen)
         send = self.scan([house(area=200)], seen)
         self.assertEqual(send.call_args.kwargs["changes"], {})
-        with mock.patch.object(config, "MIN_FOOTPRINT_M2", 40):
+        with mock.patch.object(config, "MIN_FOOTPRINT_M2", 30):
             seen = {}
             with mock.patch.object(config, "MIN_FOOTPRINT_M2", 70):
-                self.scan([house(area=80)], seen)
-            self.assertEqual(self.scan([house(area=80)], seen).call_count, 1)
+                self.scan([house(area=60)], seen)
+            self.assertEqual(self.scan([house(area=60)], seen).call_count, 1)
 
 
 class TestMessage(unittest.TestCase):

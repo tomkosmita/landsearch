@@ -39,6 +39,8 @@ def _select(groups: list[list], limit: int) -> list[Listing]:
             if listing.otodom_id and listing.otodom_id in handled:
                 continue
             handled.add(listing.otodom_id)
+            if rejection(make_snapshot(listing)):  # e.g. too expensive, no need for details
+                continue
             enrich(listing, source)
             if rejection(make_snapshot(listing)):
                 continue
