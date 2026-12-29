@@ -3005,8 +3005,10 @@
   },
   "komfortowy-dom-z-pieknym-ogrodem-w-pelczycach-bez-prowizji-ID4Cjo8": {
     "price": 1750000,
-    "area": null,
-    "type": "dom"
+    "area": 167,
+    "type": "dom",
+    "place": "out",
+    "otodom_id": "ID4Cjo8"
   },
   "komfortowy-dom-w-dobrej-lokalizacji-ID4CqCo": {
     "price": 1820000,
