@@ -7386,8 +7386,10 @@
   },
   "wyjatkowy-dom-z-historia-i-charakterem-na-ksiezy-malym-ID4Dmrv": {
     "price": 1850000,
-    "area": null,
-    "type": "dom"
+    "area": 185,
+    "type": "dom",
+    "place": "out",
+    "otodom_id": "ID4Dmrv"
   },
   "68510359": {
     "price": 799000,
@@ -11839,10 +11841,15 @@
   },
   "68763209": {
     "price": 1390000,
-    "area": 1065,
+    "area": 819,
     "type": "dom",
-    "footprint": 444,
-    "otodom_id": "ID4Evs1"
+    "place": "out",
+    "footprint": 341,
+    "renovation": "no",
+    "connections": "unknown",
+    "sewage": "unknown",
+    "otodom_id": "ID4Evs1",
+    "rejected": true
   },
   "ID4DAsF": {
     "price": 3690000,
@@ -12062,6 +12069,13 @@
     "type": "dom",
     "place": "out",
     "otodom_id": "ID4DoKR",
+    "rejected": true
+  },
+  "68733561": {
+    "price": 1790000,
+    "area": 185,
+    "type": "dom",
+    "otodom_id": "ID4EoJP",
     "rejected": true
   }
 }
