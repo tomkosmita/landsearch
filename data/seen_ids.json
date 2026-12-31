@@ -12082,5 +12082,13 @@
     "type": "dom",
     "otodom_id": "ID4EoJP",
     "rejected": true
+  },
+  "ID4zkkv": {
+    "price": 1999000,
+    "area": 453,
+    "type": "dom",
+    "place": "out",
+    "otodom_id": "ID4zkkv",
+    "rejected": true
   }
 }
