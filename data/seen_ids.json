@@ -3387,8 +3387,10 @@
   },
   "dom-wolnostojacy-6-pokoi-dzialka-900-m-wilkszyn-ID4AWkE": {
     "price": 1320000,
-    "area": null,
-    "type": "dom"
+    "area": 142,
+    "type": "dom",
+    "place": "out",
+    "otodom_id": "ID4AWkE"
   },
   "68278413": {
     "price": 990000,
@@ -7704,8 +7706,10 @@
   },
   "dom-z-charakterem-spokojna-okolica-dzialka-670m2-ID4DwCQ": {
     "price": 899000,
-    "area": null,
-    "type": "dom"
+    "area": 92,
+    "type": "dom",
+    "place": "unclear",
+    "otodom_id": "ID4DwCQ"
   },
   "4m-zab-blizniacza-ogrod-podjazd-na-dwa-auta-dzien-otwarty-ID4DpAU": {
     "price": 999000,
@@ -11547,10 +11551,11 @@
   },
   "-ID4EuvI": {
     "price": 1800000,
-    "area": 195,
+    "area": 217,
     "type": "dom",
     "place": "out",
-    "otodom_id": "ID4EuvI"
+    "otodom_id": "ID4EuvI",
+    "rejected": true
   },
   "68755058": {
     "price": 799000,
