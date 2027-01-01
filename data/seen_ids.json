@@ -12090,5 +12090,21 @@
     "place": "out",
     "otodom_id": "ID4zkkv",
     "rejected": true
+  },
+  "ID4EyGp": {
+    "price": 1399999,
+    "area": 100,
+    "type": "dom",
+    "place": "out",
+    "otodom_id": "ID4EyGp",
+    "rejected": true
+  },
+  "ID4Cyz4": {
+    "price": 2250000,
+    "area": 272,
+    "type": "dom",
+    "place": "out",
+    "otodom_id": "ID4Cyz4",
+    "rejected": true
   }
 }
